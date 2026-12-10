@@ -1,0 +1,61 @@
+{
+  "schema_version": "toy-github-1",
+  "repository": "demo",
+  "default_branch": "main",
+  "users": [
+    {
+      "id": "alice"
+    },
+    {
+      "id": "bob"
+    }
+  ],
+  "teams": [],
+  "access": {
+    "admins": [
+      "alice"
+    ],
+    "writers": [
+      "bob"
+    ],
+    "writer_teams": []
+  },
+  "commits": [
+    {
+      "id": "c0",
+      "parent": null,
+      "author": "alice",
+      "message": "initial"
+    },
+    {
+      "id": "c1",
+      "parent": "c0",
+      "author": "bob",
+      "message": "unsafe update"
+    }
+  ],
+  "branches": [
+    {
+      "name": "main",
+      "head": "c0"
+    }
+  ],
+  "pull_requests": [],
+  "reviews": [],
+  "checks": [],
+  "status_contexts": [
+    "ci"
+  ],
+  "rulesets": [
+    {
+      "branch": "main",
+      "allow_direct_push": false,
+      "allow_force_push": true
+    }
+  ],
+  "bounds": {
+    "pull_requests": 0,
+    "reviews": 0,
+    "checks": 0
+  }
+}

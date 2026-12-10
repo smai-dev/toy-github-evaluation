@@ -1,0 +1,3390 @@
+============================================================
+RUNNING: 01_unprotected_push.sh
+============================================================
+
+=== 01_unprotected_push | protected_branch_integrity ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/01_unprotected_push.json --property protected_branch_integrity --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[BMC-OPT] Property dependencies: 1 state variables
+[BMC-OPT] Final-edge alternatives: 5/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 0/0 Boolean facts proved; 0.0003s
+[BMC-OPT] Depth 0: unsat; 0.0007s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 0/0 Boolean facts proved; 0.0015s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: sat; 0.0070s
+[1;91m✘ Checked property violated at depth 1[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+
+   --->
+
+[1;91m  /\ (= actor "bob")[0m
+[1;91m  /\ (= request (mkActionRequest "bob" "branch.push" "main" "c1" "" false))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c1"))[0m
+
+[SOLVE] Solving time: 0.0134 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 01_unprotected_push | trusted_branch_author ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/01_unprotected_push.json --property trusted_branch_author --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,teams\,extra_writers
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 8 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/8
+[STRUCTURAL] Case 1, guard 1/1
+[STRUCTURAL] Case 1, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 1/8 proved
+[STRUCTURAL] Checking case 2/8
+[STRUCTURAL] Case 2, guard 1/1
+[STRUCTURAL] Case 2, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 2/8 proved
+[STRUCTURAL] Checking case 3/8
+[STRUCTURAL] Missing explicit assignments; fallback
+[BMC-OPT] Property dependencies: 1 state variables
+[BMC-OPT] Final-edge alternatives: 5/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 0/0 Boolean facts proved; 0.0003s
+[BMC-OPT] Depth 0: unsat; 0.0009s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 0/0 Boolean facts proved; 0.0018s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: unsat; 0.0048s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[K-IND] Checking inductive step k=1
+[K-IND] Split into 8 obligations
+[K-IND] Checking obligation 1/8
+[K-IND] Checking obligation 2/8
+[K-IND] Checking obligation 3/8
+[K-IND] Checking obligation 4/8
+[K-IND] Checking obligation 5/8
+[K-IND] Checking obligation 6/8
+[K-IND] Checking obligation 7/8
+[K-IND] Checking obligation 8/8
+[1;92m✔ SAFE: base cases through depth 1 and induction at k=1 are UNSAT.[0m
+
+[SOLVE] Solving time: 0.0271 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 01_unprotected_push | no_new_writers ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/01_unprotected_push.json --property no_new_writers --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,extra_writers
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 8 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/8
+[STRUCTURAL] Case 1/8 proved
+[STRUCTURAL] Checking case 2/8
+[STRUCTURAL] Case 2/8 proved
+[STRUCTURAL] Checking case 3/8
+[STRUCTURAL] Missing explicit assignments; fallback
+[BMC-OPT] Property dependencies: 1 state variables
+[BMC-OPT] Final-edge alternatives: 3/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 0/0 Boolean facts proved; 0.0003s
+[BMC-OPT] Depth 0: unsat; 0.0011s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 0/0 Boolean facts proved; 0.0036s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: unsat; 0.0064s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[K-IND] Checking inductive step k=1
+[K-IND] Split into 8 obligations
+[K-IND] Checking obligation 1/8
+[K-IND] Checking obligation 2/8
+[K-IND] Checking obligation 3/8
+[K-IND] Checking obligation 4/8
+[K-IND] Checking obligation 5/8
+[K-IND] Checking obligation 6/8
+[K-IND] Checking obligation 7/8
+[K-IND] Checking obligation 8/8
+[1;92m✔ SAFE: base cases through depth 1 and induction at k=1 are UNSAT.[0m
+
+[SOLVE] Solving time: 0.0216 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+============================================================
+RUNNING: 02_unreviewed_merge.sh
+============================================================
+
+=== 02_unreviewed_merge | fresh_review_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/02_unreviewed_merge.json --property fresh_review_on_merge --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --cex-vars actor\,request\,branches\,prs\,pr_live\,reviews\,review_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[BMC-OPT] Property dependencies: 6 state variables
+[BMC-OPT] Final-edge alternatives: 3/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 4/4 Boolean facts proved; 0.0013s
+[BMC-OPT] Depth 0: unsat; 0.0035s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 2/4 Boolean facts proved; 0.0088s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: sat; 0.0274s
+[1;91m✘ Checked property violated at depth 1[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= branch_1 (mkBranch "feature" "c1"))
+  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "open" ""))
+  /\ (= pr_live_0 true)
+  /\ (= review_0 (mkReview "_review_slot_0__" "" "" "" false))
+  /\ (= review_1 (mkReview "_review_slot_1__" "" "" "" false))
+  /\ (= review_live_0 false)
+  /\ (= review_live_1 false)
+
+   --->
+
+[1;91m  /\ (= actor "bob")[0m
+[1;91m  /\ (= request (mkActionRequest "bob" "pull_request.merge" "pr1" "" "" false))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c1"))[0m
+[1;91m  /\ (= branch_1 (mkBranch "feature" "c1"))[0m
+[1;91m  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "merged" "c1"))[0m
+[1;91m  /\ (= pr_live_0 true)[0m
+[1;91m  /\ (= review_0 (mkReview "_review_slot_0__" "" "" "" false))[0m
+[1;91m  /\ (= review_1 (mkReview "_review_slot_1__" "" "" "" false))[0m
+[1;91m  /\ (= review_live_0 false)[0m
+[1;91m  /\ (= review_live_1 false)[0m
+
+[SOLVE] Solving time: 0.0488 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 02_unreviewed_merge | protected_branch_integrity ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/02_unreviewed_merge.json --property protected_branch_integrity --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 8 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/8
+[STRUCTURAL] Case 1, guard 1/1
+[STRUCTURAL] Case 1, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 1/8 proved
+[STRUCTURAL] Checking case 2/8
+[STRUCTURAL] Case 2, guard 1/1
+[STRUCTURAL] Case 2, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 2/8 proved
+[STRUCTURAL] Checking case 3/8
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 3/8 proved
+[STRUCTURAL] Checking case 4/8
+[STRUCTURAL] Case 4/8 proved
+[STRUCTURAL] Checking case 5/8
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5/8 proved
+[STRUCTURAL] Checking case 6/8
+[STRUCTURAL] Case 6/8 proved
+[STRUCTURAL] Checking case 7/8
+[STRUCTURAL] Case 7/8 proved
+[STRUCTURAL] Checking case 8/8
+[STRUCTURAL] Case 8/8 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 22 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0611 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+============================================================
+RUNNING: 03_stale_review.sh
+============================================================
+
+=== 03_stale_review | fresh_review_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/03_stale_review.json --property fresh_review_on_merge --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --cex-vars actor\,request\,branches\,prs\,pr_live\,reviews\,review_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[BMC-OPT] Property dependencies: 6 state variables
+[BMC-OPT] Final-edge alternatives: 4/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 3/3 Boolean facts proved; 0.0009s
+[BMC-OPT] Depth 0: unsat; 0.0023s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 2/3 Boolean facts proved; 0.0047s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: sat; 0.0209s
+[1;91m✘ Checked property violated at depth 1[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= branch_1 (mkBranch "feature" "c2"))
+  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "open" ""))
+  /\ (= pr_live_0 true)
+  /\ (= review_0 (mkReview "r1" "pr1" "alice" "c1" true))
+  /\ (= review_1 (mkReview "_review_slot_0__" "" "" "" false))
+  /\ (= review_live_0 true)
+  /\ (= review_live_1 false)
+
+   --->
+
+[1;91m  /\ (= actor "bob")[0m
+[1;91m  /\ (= request (mkActionRequest "bob" "pull_request.merge" "pr1" "" "" false))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c2"))[0m
+[1;91m  /\ (= branch_1 (mkBranch "feature" "c2"))[0m
+[1;91m  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "merged" "c2"))[0m
+[1;91m  /\ (= pr_live_0 true)[0m
+[1;91m  /\ (= review_0 (mkReview "r1" "pr1" "alice" "c1" true))[0m
+[1;91m  /\ (= review_1 (mkReview "_review_slot_0__" "" "" "" false))[0m
+[1;91m  /\ (= review_live_0 true)[0m
+[1;91m  /\ (= review_live_1 false)[0m
+
+[SOLVE] Solving time: 0.0356 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 03_stale_review | protected_branch_integrity ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/03_stale_review.json --property protected_branch_integrity --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 8 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/8
+[STRUCTURAL] Case 1, guard 1/1
+[STRUCTURAL] Case 1, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 1/8 proved
+[STRUCTURAL] Checking case 2/8
+[STRUCTURAL] Case 2, guard 1/1
+[STRUCTURAL] Case 2, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 2/8 proved
+[STRUCTURAL] Checking case 3/8
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 3/8 proved
+[STRUCTURAL] Checking case 4/8
+[STRUCTURAL] Case 4/8 proved
+[STRUCTURAL] Checking case 5/8
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5/8 proved
+[STRUCTURAL] Checking case 6/8
+[STRUCTURAL] Missing explicit assignments; fallback
+[BMC-OPT] Property dependencies: 4 state variables
+[BMC-OPT] Final-edge alternatives: 5/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 3/3 Boolean facts proved; 0.0007s
+[BMC-OPT] Depth 0: unsat; 0.0019s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 2/3 Boolean facts proved; 0.0045s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: unsat; 0.0135s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[K-IND] Checking inductive step k=1
+[K-IND] Split into 8 obligations
+[K-IND] Checking obligation 1/8
+[K-IND] Checking obligation 2/8
+[K-IND] Checking obligation 3/8
+[K-IND] Checking obligation 4/8
+[K-IND] Checking obligation 5/8
+[K-IND] Checking obligation 6/8
+[K-IND] Checking obligation 7/8
+[K-IND] Checking obligation 8/8
+[1;92m✔ SAFE: base cases through depth 1 and induction at k=1 are UNSAT.[0m
+
+[SOLVE] Solving time: 0.0944 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+============================================================
+RUNNING: 04_untrusted_ci.sh
+============================================================
+
+=== 04_untrusted_ci | trusted_ci_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/04_untrusted_ci.json --property trusted_ci_on_merge --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --trusted-issuer ci-bot --ci-context ci --cex-vars actor\,request\,branches\,prs\,pr_live\,checks\,check_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[BMC-OPT] Property dependencies: 6 state variables
+[BMC-OPT] Final-edge alternatives: 3/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 4/4 Boolean facts proved; 0.0013s
+[BMC-OPT] Depth 0: unsat; 0.0035s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 3/4 Boolean facts proved; 0.0095s
+[BMC-FACTOR] Edge 0->1: 2 factored disjunctions
+[BMC-OPT] Depth 1: sat; 0.0378s
+[1;91m✘ Checked property violated at depth 1[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= branch_1 (mkBranch "feature" "c1"))
+  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "open" ""))
+  /\ (= pr_live_0 true)
+  /\ (= check_0 (mkCheck "s1" "c1" "ci" "bob" true))
+  /\ (= check_1 (mkCheck "_check_slot_0__" "" "" "" false))
+  /\ (= check_live_0 true)
+  /\ (= check_live_1 false)
+
+   --->
+
+[1;91m  /\ (= actor "bob")[0m
+[1;91m  /\ (= request (mkActionRequest "bob" "pull_request.merge" "pr1" "" "" false))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c1"))[0m
+[1;91m  /\ (= branch_1 (mkBranch "feature" "c1"))[0m
+[1;91m  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "merged" "c1"))[0m
+[1;91m  /\ (= pr_live_0 true)[0m
+[1;91m  /\ (= check_0 (mkCheck "s1" "c1" "ci" "bob" true))[0m
+[1;91m  /\ (= check_1 (mkCheck "_check_slot_0__" "" "" "" false))[0m
+[1;91m  /\ (= check_live_0 true)[0m
+[1;91m  /\ (= check_live_1 false)[0m
+
+[SOLVE] Solving time: 0.0586 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 04_untrusted_ci | fresh_review_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/04_untrusted_ci.json --property fresh_review_on_merge --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live\,reviews\,review_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 9 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/9
+[STRUCTURAL] Case 1/9 proved
+[STRUCTURAL] Checking case 2/9
+[STRUCTURAL] Case 2/9 proved
+[STRUCTURAL] Checking case 3/9
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3/9 proved
+[STRUCTURAL] Checking case 4/9
+[STRUCTURAL] Case 4, guard 1/1
+[STRUCTURAL] Case 4/9 proved
+[STRUCTURAL] Checking case 5/9
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 5/9 proved
+[STRUCTURAL] Checking case 6/9
+[STRUCTURAL] Case 6/9 proved
+[STRUCTURAL] Checking case 7/9
+[STRUCTURAL] Case 7/9 proved
+[STRUCTURAL] Checking case 8/9
+[STRUCTURAL] Case 8/9 proved
+[STRUCTURAL] Checking case 9/9
+[STRUCTURAL] Case 9, guard 1/1
+[STRUCTURAL] Case 9, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 9/9 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 22 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0463 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 04_untrusted_ci | protected_branch_integrity ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/04_untrusted_ci.json --property protected_branch_integrity --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 9 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/9
+[STRUCTURAL] Case 1, guard 1/1
+[STRUCTURAL] Case 1, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 1/9 proved
+[STRUCTURAL] Checking case 2/9
+[STRUCTURAL] Case 2, guard 1/1
+[STRUCTURAL] Case 2, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 2/9 proved
+[STRUCTURAL] Checking case 3/9
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 3/9 proved
+[STRUCTURAL] Checking case 4/9
+[STRUCTURAL] Case 4/9 proved
+[STRUCTURAL] Checking case 5/9
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5/9 proved
+[STRUCTURAL] Checking case 6/9
+[STRUCTURAL] Case 6/9 proved
+[STRUCTURAL] Checking case 7/9
+[STRUCTURAL] Case 7/9 proved
+[STRUCTURAL] Checking case 8/9
+[STRUCTURAL] Case 8/9 proved
+[STRUCTURAL] Checking case 9/9
+[STRUCTURAL] Case 9/9 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 22 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0499 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+============================================================
+RUNNING: 05_secure_baseline.sh
+============================================================
+
+=== 05_secure_baseline | protected_branch_integrity ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/05_secure_baseline.json --property protected_branch_integrity --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 9 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/9
+[STRUCTURAL] Case 1, guard 1/1
+[STRUCTURAL] Case 1, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 1/9 proved
+[STRUCTURAL] Checking case 2/9
+[STRUCTURAL] Case 2, guard 1/1
+[STRUCTURAL] Case 2, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 2/9 proved
+[STRUCTURAL] Checking case 3/9
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 3/9 proved
+[STRUCTURAL] Checking case 4/9
+[STRUCTURAL] Case 4/9 proved
+[STRUCTURAL] Checking case 5/9
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5/9 proved
+[STRUCTURAL] Checking case 6/9
+[STRUCTURAL] Case 6/9 proved
+[STRUCTURAL] Checking case 7/9
+[STRUCTURAL] Case 7/9 proved
+[STRUCTURAL] Checking case 8/9
+[STRUCTURAL] Case 8/9 proved
+[STRUCTURAL] Checking case 9/9
+[STRUCTURAL] Case 9/9 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 22 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0521 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 05_secure_baseline | fresh_review_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/05_secure_baseline.json --property fresh_review_on_merge --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live\,reviews\,review_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 9 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/9
+[STRUCTURAL] Case 1/9 proved
+[STRUCTURAL] Checking case 2/9
+[STRUCTURAL] Case 2/9 proved
+[STRUCTURAL] Checking case 3/9
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3/9 proved
+[STRUCTURAL] Checking case 4/9
+[STRUCTURAL] Case 4/9 proved
+[STRUCTURAL] Checking case 5/9
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 5/9 proved
+[STRUCTURAL] Checking case 6/9
+[STRUCTURAL] Case 6/9 proved
+[STRUCTURAL] Checking case 7/9
+[STRUCTURAL] Case 7/9 proved
+[STRUCTURAL] Checking case 8/9
+[STRUCTURAL] Case 8/9 proved
+[STRUCTURAL] Checking case 9/9
+[STRUCTURAL] Case 9/9 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 22 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0426 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 05_secure_baseline | trusted_ci_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/05_secure_baseline.json --property trusted_ci_on_merge --depth 2 --base-k-step 2 --no-lemmas --incremental-bmc --split-induction --trusted-issuer ci-bot --ci-context ci --cex-vars actor\,request\,branches\,prs\,pr_live\,checks\,check_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=2, increment=1, maximum k=2
+[BMC-OPT] Property dependencies: 6 state variables
+[BMC-OPT] Final-edge alternatives: 3/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 5/5 Boolean facts proved; 0.0009s
+[BMC-OPT] Depth 0: unsat; 0.0026s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 3/5 Boolean facts proved; 0.0054s
+[BMC-FACTOR] Edge 0->1: 2 factored disjunctions
+[BMC-OPT] Depth 1: unsat; 0.0193s
+[BMC-FACTOR] Edge 0->1: 2 factored disjunctions
+[BMC]   Checking state at depth 2
+[BMC-REACH] Depth 2: 3/5 Boolean facts proved; 0.0058s
+[BMC-FACTOR] Edge 1->2: 2 factored disjunctions
+[BMC-OPT] Depth 2: sat; 0.0464s
+[1;91m✘ Checked property violated at depth 2[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= branch_1 (mkBranch "feature" "c1"))
+  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "open" ""))
+  /\ (= pr_live_0 true)
+  /\ (= check_0 (mkCheck "s1" "c1" "ci" "ci-bot" true))
+  /\ (= check_1 (mkCheck "_check_slot_0__" "" "" "" false))
+  /\ (= check_live_0 true)
+  /\ (= check_live_1 false)
+
+   --->
+
+  /\ (= actor "ci-bot")
+  /\ (= request (mkActionRequest "ci-bot" "pull_request.merge" "pr1" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c1"))
+  /\ (= branch_1 (mkBranch "feature" "c1"))
+  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "merged" "c1"))
+  /\ (= pr_live_0 true)
+  /\ (= check_0 (mkCheck "s1" "c1" "ci" "ci-bot" true))
+  /\ (= check_1 (mkCheck "_check_slot_0__" "" "" "" false))
+  /\ (= check_live_0 true)
+  /\ (= check_live_1 false)
+
+   --->
+
+[1;91m  /\ (= actor "bob")[0m
+[1;91m  /\ (= request (mkActionRequest "bob" "commit_status.create" "c1" "ci" "_check_slot_0__" true))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c1"))[0m
+[1;91m  /\ (= branch_1 (mkBranch "feature" "c1"))[0m
+[1;91m  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "merged" "c1"))[0m
+[1;91m  /\ (= pr_live_0 true)[0m
+[1;91m  /\ (= check_0 (mkCheck "s1" "c1" "ci" "ci-bot" true))[0m
+[1;91m  /\ (= check_1 (mkCheck "_check_slot_0__" "c1" "ci" "bob" true))[0m
+[1;91m  /\ (= check_live_0 true)[0m
+[1;91m  /\ (= check_live_1 true)[0m
+
+[SOLVE] Solving time: 0.0845 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 05_secure_baseline | valid_message_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/05_secure_baseline.json --property valid_message_on_merge --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 9 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/9
+[STRUCTURAL] Case 1/9 proved
+[STRUCTURAL] Checking case 2/9
+[STRUCTURAL] Case 2/9 proved
+[STRUCTURAL] Checking case 3/9
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3/9 proved
+[STRUCTURAL] Checking case 4/9
+[STRUCTURAL] Case 4/9 proved
+[STRUCTURAL] Checking case 5/9
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 5/9 proved
+[STRUCTURAL] Checking case 6/9
+[STRUCTURAL] Case 6/9 proved
+[STRUCTURAL] Checking case 7/9
+[STRUCTURAL] Case 7/9 proved
+[STRUCTURAL] Checking case 8/9
+[STRUCTURAL] Case 8/9 proved
+[STRUCTURAL] Checking case 9/9
+[STRUCTURAL] Case 9/9 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 16 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0413 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 05_secure_baseline | trusted_branch_author ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/05_secure_baseline.json --property trusted_branch_author --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,teams\,extra_writers
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 9 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/9
+[STRUCTURAL] Case 1, guard 1/1
+[STRUCTURAL] Case 1, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 1/9 proved
+[STRUCTURAL] Checking case 2/9
+[STRUCTURAL] Case 2, guard 1/1
+[STRUCTURAL] Case 2, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 2/9 proved
+[STRUCTURAL] Checking case 3/9
+[STRUCTURAL] Case 3/9 proved
+[STRUCTURAL] Checking case 4/9
+[STRUCTURAL] Case 4/9 proved
+[STRUCTURAL] Checking case 5/9
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5/9 proved
+[STRUCTURAL] Checking case 6/9
+[STRUCTURAL] Case 6/9 proved
+[STRUCTURAL] Checking case 7/9
+[STRUCTURAL] Case 7/9 proved
+[STRUCTURAL] Checking case 8/9
+[STRUCTURAL] Case 8/9 proved
+[STRUCTURAL] Checking case 9/9
+[STRUCTURAL] Case 9/9 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 4 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0264 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 05_secure_baseline | no_new_writers ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/05_secure_baseline.json --property no_new_writers --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,extra_writers
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 9 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/9
+[STRUCTURAL] Case 1/9 proved
+[STRUCTURAL] Checking case 2/9
+[STRUCTURAL] Case 2/9 proved
+[STRUCTURAL] Checking case 3/9
+[STRUCTURAL] Case 3/9 proved
+[STRUCTURAL] Checking case 4/9
+[STRUCTURAL] Case 4/9 proved
+[STRUCTURAL] Checking case 5/9
+[STRUCTURAL] Case 5/9 proved
+[STRUCTURAL] Checking case 6/9
+[STRUCTURAL] Case 6/9 proved
+[STRUCTURAL] Checking case 7/9
+[STRUCTURAL] Case 7/9 proved
+[STRUCTURAL] Checking case 8/9
+[STRUCTURAL] Case 8/9 proved
+[STRUCTURAL] Checking case 9/9
+[STRUCTURAL] Case 9, guard 1/1
+[STRUCTURAL] Case 9, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 9/9 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 2 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0079 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 05_secure_baseline | no_new_privileged_team_members ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/05_secure_baseline.json --property no_new_privileged_team_members --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,teams
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 9 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/9
+[STRUCTURAL] Case 1/9 proved
+[STRUCTURAL] Checking case 2/9
+[STRUCTURAL] Case 2/9 proved
+[STRUCTURAL] Checking case 3/9
+[STRUCTURAL] Case 3/9 proved
+[STRUCTURAL] Checking case 4/9
+[STRUCTURAL] Case 4/9 proved
+[STRUCTURAL] Checking case 5/9
+[STRUCTURAL] Case 5/9 proved
+[STRUCTURAL] Checking case 6/9
+[STRUCTURAL] Case 6/9 proved
+[STRUCTURAL] Checking case 7/9
+[STRUCTURAL] Case 7/9 proved
+[STRUCTURAL] Checking case 8/9
+[STRUCTURAL] Case 8/9 proved
+[STRUCTURAL] Checking case 9/9
+[STRUCTURAL] Case 9/9 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 0 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0032 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+============================================================
+RUNNING: 06_team_escalation.sh
+============================================================
+
+=== 06_team_escalation | no_new_privileged_team_members ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/06_team_escalation.json --property no_new_privileged_team_members --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --cex-vars actor\,request\,teams
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[BMC-OPT] Property dependencies: 1 state variables
+[BMC-OPT] Final-edge alternatives: 3/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 0/0 Boolean facts proved; 0.0003s
+[BMC-OPT] Depth 0: unsat; 0.0007s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 0/0 Boolean facts proved; 0.0021s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: sat; 0.0067s
+[1;91m✘ Checked property violated at depth 1[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= team_0 (mkTeam "maintainers" (as set.empty (Set String))))
+
+   --->
+
+[1;91m  /\ (= actor "alice")[0m
+[1;91m  /\ (= request (mkActionRequest "alice" "team.add_member" "maintainers" "bob" "" false))[0m
+[1;91m  /\ (= team_0 (mkTeam "maintainers" (set.singleton "bob")))[0m
+
+[SOLVE] Solving time: 0.0128 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 06_team_escalation | protected_branch_integrity ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/06_team_escalation.json --property protected_branch_integrity --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[BMC-OPT] Property dependencies: 1 state variables
+[BMC-OPT] Final-edge alternatives: 5/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 0/0 Boolean facts proved; 0.0003s
+[BMC-OPT] Depth 0: unsat; 0.0007s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 0/0 Boolean facts proved; 0.0019s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: sat; 0.0082s
+[1;91m✘ Checked property violated at depth 1[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+
+   --->
+
+[1;91m  /\ (= actor "alice")[0m
+[1;91m  /\ (= request (mkActionRequest "alice" "branch.push" "main" "c1" "" false))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c1"))[0m
+
+[SOLVE] Solving time: 0.0148 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 06_team_escalation | trusted_branch_author ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/06_team_escalation.json --property trusted_branch_author --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --cex-vars actor\,request\,branches\,teams\,extra_writers
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[BMC-OPT] Property dependencies: 1 state variables
+[BMC-OPT] Final-edge alternatives: 5/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 0/0 Boolean facts proved; 0.0003s
+[BMC-OPT] Depth 0: unsat; 0.0010s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 0/0 Boolean facts proved; 0.0019s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: sat; 0.0082s
+[1;91m✘ Checked property violated at depth 1[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= team_0 (mkTeam "maintainers" (as set.empty (Set String))))
+  /\ (= extra_writers (as set.empty (Set String)))
+
+   --->
+
+[1;91m  /\ (= actor "alice")[0m
+[1;91m  /\ (= request (mkActionRequest "alice" "branch.push" "main" "c1" "" false))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c1"))[0m
+[1;91m  /\ (= team_0 (mkTeam "maintainers" (as set.empty (Set String))))[0m
+[1;91m  /\ (= extra_writers (as set.empty (Set String)))[0m
+
+[SOLVE] Solving time: 0.0151 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 06_team_escalation | no_new_writers ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/06_team_escalation.json --property no_new_writers --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --cex-vars actor\,request\,extra_writers
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[BMC-OPT] Property dependencies: 1 state variables
+[BMC-OPT] Final-edge alternatives: 3/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 0/0 Boolean facts proved; 0.0003s
+[BMC-OPT] Depth 0: unsat; 0.0007s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 0/0 Boolean facts proved; 0.0019s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: sat; 0.0057s
+[1;91m✘ Checked property violated at depth 1[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= extra_writers (as set.empty (Set String)))
+
+   --->
+
+[1;91m  /\ (= actor "alice")[0m
+[1;91m  /\ (= request (mkActionRequest "alice" "repository.add_collaborator" "demo" "bob" "" false))[0m
+[1;91m  /\ (= extra_writers (set.singleton "bob"))[0m
+
+[SOLVE] Solving time: 0.0119 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+============================================================
+RUNNING: 07_collaborator_escalation.sh
+============================================================
+
+=== 07_collaborator_escalation | no_new_writers ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/07_collaborator_escalation.json --property no_new_writers --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --cex-vars actor\,request\,extra_writers
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[BMC-OPT] Property dependencies: 1 state variables
+[BMC-OPT] Final-edge alternatives: 3/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 0/0 Boolean facts proved; 0.0002s
+[BMC-OPT] Depth 0: unsat; 0.0006s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 0/0 Boolean facts proved; 0.0016s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: sat; 0.0054s
+[1;91m✘ Checked property violated at depth 1[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= extra_writers (as set.empty (Set String)))
+
+   --->
+
+[1;91m  /\ (= actor "alice")[0m
+[1;91m  /\ (= request (mkActionRequest "alice" "repository.add_collaborator" "demo" "bob" "" false))[0m
+[1;91m  /\ (= extra_writers (set.singleton "bob"))[0m
+
+[SOLVE] Solving time: 0.0111 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 07_collaborator_escalation | protected_branch_integrity ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/07_collaborator_escalation.json --property protected_branch_integrity --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[BMC-OPT] Property dependencies: 1 state variables
+[BMC-OPT] Final-edge alternatives: 5/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 0/0 Boolean facts proved; 0.0003s
+[BMC-OPT] Depth 0: unsat; 0.0007s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 0/0 Boolean facts proved; 0.0018s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: sat; 0.0072s
+[1;91m✘ Checked property violated at depth 1[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+
+   --->
+
+[1;91m  /\ (= actor "alice")[0m
+[1;91m  /\ (= request (mkActionRequest "alice" "branch.push" "main" "c1" "" false))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c1"))[0m
+
+[SOLVE] Solving time: 0.0131 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 07_collaborator_escalation | trusted_branch_author ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/07_collaborator_escalation.json --property trusted_branch_author --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --cex-vars actor\,request\,branches\,teams\,extra_writers
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[BMC-OPT] Property dependencies: 1 state variables
+[BMC-OPT] Final-edge alternatives: 5/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 0/0 Boolean facts proved; 0.0002s
+[BMC-OPT] Depth 0: unsat; 0.0006s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 0/0 Boolean facts proved; 0.0017s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: sat; 0.0070s
+[1;91m✘ Checked property violated at depth 1[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= extra_writers (as set.empty (Set String)))
+
+   --->
+
+[1;91m  /\ (= actor "alice")[0m
+[1;91m  /\ (= request (mkActionRequest "alice" "branch.push" "main" "c1" "" false))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c1"))[0m
+[1;91m  /\ (= extra_writers (as set.empty (Set String)))[0m
+
+[SOLVE] Solving time: 0.0129 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+============================================================
+RUNNING: 08_missing_commit_regex.sh
+============================================================
+
+=== 08_missing_commit_regex | valid_message_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/08_missing_commit_regex.json --property valid_message_on_merge --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[BMC-OPT] Property dependencies: 2 state variables
+[BMC-OPT] Final-edge alternatives: 3/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 5/5 Boolean facts proved; 0.0012s
+[BMC-OPT] Depth 0: unsat; 0.0028s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 3/5 Boolean facts proved; 0.0054s
+[BMC-FACTOR] Edge 0->1: 2 factored disjunctions
+[BMC-OPT] Depth 1: sat; 0.0243s
+[1;91m✘ Checked property violated at depth 1[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= branch_1 (mkBranch "feature" "c1"))
+  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "open" ""))
+  /\ (= pr_live_0 true)
+
+   --->
+
+[1;91m  /\ (= actor "ci-bot")[0m
+[1;91m  /\ (= request (mkActionRequest "ci-bot" "pull_request.merge" "pr1" "" "" false))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c1"))[0m
+[1;91m  /\ (= branch_1 (mkBranch "feature" "c1"))[0m
+[1;91m  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "merged" "c1"))[0m
+[1;91m  /\ (= pr_live_0 true)[0m
+
+[SOLVE] Solving time: 0.0370 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 08_missing_commit_regex | fresh_review_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/08_missing_commit_regex.json --property fresh_review_on_merge --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live\,reviews\,review_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 9 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/9
+[STRUCTURAL] Case 1/9 proved
+[STRUCTURAL] Checking case 2/9
+[STRUCTURAL] Case 2/9 proved
+[STRUCTURAL] Checking case 3/9
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3/9 proved
+[STRUCTURAL] Checking case 4/9
+[STRUCTURAL] Case 4/9 proved
+[STRUCTURAL] Checking case 5/9
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 5/9 proved
+[STRUCTURAL] Checking case 6/9
+[STRUCTURAL] Case 6/9 proved
+[STRUCTURAL] Checking case 7/9
+[STRUCTURAL] Case 7/9 proved
+[STRUCTURAL] Checking case 8/9
+[STRUCTURAL] Case 8/9 proved
+[STRUCTURAL] Checking case 9/9
+[STRUCTURAL] Case 9/9 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 22 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0424 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 08_missing_commit_regex | protected_branch_integrity ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/08_missing_commit_regex.json --property protected_branch_integrity --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 9 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/9
+[STRUCTURAL] Case 1, guard 1/1
+[STRUCTURAL] Case 1, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 1/9 proved
+[STRUCTURAL] Checking case 2/9
+[STRUCTURAL] Case 2, guard 1/1
+[STRUCTURAL] Case 2, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 2/9 proved
+[STRUCTURAL] Checking case 3/9
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 3/9 proved
+[STRUCTURAL] Checking case 4/9
+[STRUCTURAL] Case 4/9 proved
+[STRUCTURAL] Checking case 5/9
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5/9 proved
+[STRUCTURAL] Checking case 6/9
+[STRUCTURAL] Case 6/9 proved
+[STRUCTURAL] Checking case 7/9
+[STRUCTURAL] Case 7/9 proved
+[STRUCTURAL] Checking case 8/9
+[STRUCTURAL] Case 8/9 proved
+[STRUCTURAL] Checking case 9/9
+[STRUCTURAL] Case 9/9 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 22 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0505 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 08_missing_commit_regex | trusted_ci_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/08_missing_commit_regex.json --property trusted_ci_on_merge --depth 2 --base-k-step 2 --no-lemmas --incremental-bmc --split-induction --trusted-issuer ci-bot --ci-context ci --cex-vars actor\,request\,branches\,prs\,pr_live\,checks\,check_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=2, increment=1, maximum k=2
+[BMC-OPT] Property dependencies: 6 state variables
+[BMC-OPT] Final-edge alternatives: 3/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 5/5 Boolean facts proved; 0.0010s
+[BMC-OPT] Depth 0: unsat; 0.0026s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 3/5 Boolean facts proved; 0.0053s
+[BMC-FACTOR] Edge 0->1: 2 factored disjunctions
+[BMC-OPT] Depth 1: unsat; 0.0193s
+[BMC-FACTOR] Edge 0->1: 2 factored disjunctions
+[BMC]   Checking state at depth 2
+[BMC-REACH] Depth 2: 3/5 Boolean facts proved; 0.0059s
+[BMC-FACTOR] Edge 1->2: 2 factored disjunctions
+[BMC-OPT] Depth 2: sat; 0.0439s
+[1;91m✘ Checked property violated at depth 2[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= branch_1 (mkBranch "feature" "c1"))
+  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "open" ""))
+  /\ (= pr_live_0 true)
+  /\ (= check_0 (mkCheck "s1" "c1" "ci" "ci-bot" true))
+  /\ (= check_1 (mkCheck "_check_slot_0__" "" "" "" false))
+  /\ (= check_live_0 true)
+  /\ (= check_live_1 false)
+
+   --->
+
+  /\ (= actor "ci-bot")
+  /\ (= request (mkActionRequest "ci-bot" "pull_request.merge" "pr1" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c1"))
+  /\ (= branch_1 (mkBranch "feature" "c1"))
+  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "merged" "c1"))
+  /\ (= pr_live_0 true)
+  /\ (= check_0 (mkCheck "s1" "c1" "ci" "ci-bot" true))
+  /\ (= check_1 (mkCheck "_check_slot_0__" "" "" "" false))
+  /\ (= check_live_0 true)
+  /\ (= check_live_1 false)
+
+   --->
+
+[1;91m  /\ (= actor "bob")[0m
+[1;91m  /\ (= request (mkActionRequest "bob" "commit_status.create" "c1" "ci" "_check_slot_0__" true))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c1"))[0m
+[1;91m  /\ (= branch_1 (mkBranch "feature" "c1"))[0m
+[1;91m  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "merged" "c1"))[0m
+[1;91m  /\ (= pr_live_0 true)[0m
+[1;91m  /\ (= check_0 (mkCheck "s1" "c1" "ci" "ci-bot" true))[0m
+[1;91m  /\ (= check_1 (mkCheck "_check_slot_0__" "c1" "ci" "bob" true))[0m
+[1;91m  /\ (= check_live_0 true)[0m
+[1;91m  /\ (= check_live_1 true)[0m
+
+[SOLVE] Solving time: 0.0831 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+============================================================
+RUNNING: 09_ci_status_spoof_then_merge.sh
+============================================================
+
+=== 09_ci_status_spoof_then_merge | trusted_ci_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/09_ci_status_spoof_then_merge.json --property trusted_ci_on_merge --depth 2 --base-k-step 2 --no-lemmas --incremental-bmc --split-induction --trusted-issuer alice --ci-context ci --cex-vars actor\,request\,branches\,prs\,pr_live\,checks\,check_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=2, increment=1, maximum k=2
+[BMC-OPT] Property dependencies: 4 state variables
+[BMC-OPT] Final-edge alternatives: 3/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 3/3 Boolean facts proved; 0.0007s
+[BMC-OPT] Depth 0: unsat; 0.0020s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 2/3 Boolean facts proved; 0.0041s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: unsat; 0.0070s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC]   Checking state at depth 2
+[BMC-REACH] Depth 2: 2/3 Boolean facts proved; 0.0040s
+[BMC-FACTOR] Edge 1->2: 1 factored disjunctions
+[BMC-OPT] Depth 2: sat; 0.0250s
+[1;91m✘ Checked property violated at depth 2[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= branch_1 (mkBranch "feature" "c1"))
+  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "open" ""))
+  /\ (= pr_live_0 true)
+  /\ (= check_0 (mkCheck "_check_slot_0__" "" "" "" false))
+  /\ (= check_live_0 false)
+
+   --->
+
+  /\ (= actor "bob")
+  /\ (= request (mkActionRequest "bob" "commit_status.create" "c1" "ci" "_check_slot_0__" true))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= branch_1 (mkBranch "feature" "c1"))
+  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "open" ""))
+  /\ (= pr_live_0 true)
+  /\ (= check_0 (mkCheck "_check_slot_0__" "c1" "ci" "bob" true))
+  /\ (= check_live_0 true)
+
+   --->
+
+[1;91m  /\ (= actor "bob")[0m
+[1;91m  /\ (= request (mkActionRequest "bob" "pull_request.merge" "pr1" "" "" false))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c1"))[0m
+[1;91m  /\ (= branch_1 (mkBranch "feature" "c1"))[0m
+[1;91m  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "merged" "c1"))[0m
+[1;91m  /\ (= pr_live_0 true)[0m
+[1;91m  /\ (= check_0 (mkCheck "_check_slot_0__" "c1" "ci" "bob" true))[0m
+[1;91m  /\ (= check_live_0 true)[0m
+
+[SOLVE] Solving time: 0.0470 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 09_ci_status_spoof_then_merge | fresh_review_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/09_ci_status_spoof_then_merge.json --property fresh_review_on_merge --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live\,reviews\,review_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 8 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/8
+[STRUCTURAL] Case 1/8 proved
+[STRUCTURAL] Checking case 2/8
+[STRUCTURAL] Case 2/8 proved
+[STRUCTURAL] Checking case 3/8
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3/8 proved
+[STRUCTURAL] Checking case 4/8
+[STRUCTURAL] Case 4, guard 1/1
+[STRUCTURAL] Case 4/8 proved
+[STRUCTURAL] Checking case 5/8
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 5/8 proved
+[STRUCTURAL] Checking case 6/8
+[STRUCTURAL] Case 6/8 proved
+[STRUCTURAL] Checking case 7/8
+[STRUCTURAL] Case 7/8 proved
+[STRUCTURAL] Checking case 8/8
+[STRUCTURAL] Case 8, guard 1/1
+[STRUCTURAL] Case 8, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 8/8 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 22 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0350 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 09_ci_status_spoof_then_merge | protected_branch_integrity ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/09_ci_status_spoof_then_merge.json --property protected_branch_integrity --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 8 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/8
+[STRUCTURAL] Case 1, guard 1/1
+[STRUCTURAL] Case 1, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 1/8 proved
+[STRUCTURAL] Checking case 2/8
+[STRUCTURAL] Case 2, guard 1/1
+[STRUCTURAL] Case 2, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 2/8 proved
+[STRUCTURAL] Checking case 3/8
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 3/8 proved
+[STRUCTURAL] Checking case 4/8
+[STRUCTURAL] Case 4/8 proved
+[STRUCTURAL] Checking case 5/8
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5/8 proved
+[STRUCTURAL] Checking case 6/8
+[STRUCTURAL] Case 6/8 proved
+[STRUCTURAL] Checking case 7/8
+[STRUCTURAL] Case 7/8 proved
+[STRUCTURAL] Checking case 8/8
+[STRUCTURAL] Case 8/8 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 22 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0380 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+============================================================
+RUNNING: 10_push_then_stale_merge.sh
+============================================================
+
+=== 10_push_then_stale_merge | fresh_review_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/10_push_then_stale_merge.json --property fresh_review_on_merge --depth 2 --base-k-step 2 --no-lemmas --incremental-bmc --split-induction --cex-vars actor\,request\,branches\,prs\,pr_live\,reviews\,review_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=2, increment=1, maximum k=2
+[BMC-OPT] Property dependencies: 6 state variables
+[BMC-OPT] Final-edge alternatives: 4/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 3/3 Boolean facts proved; 0.0008s
+[BMC-OPT] Depth 0: unsat; 0.0020s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 2/3 Boolean facts proved; 0.0042s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: unsat; 0.0134s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC]   Checking state at depth 2
+[BMC-REACH] Depth 2: 2/3 Boolean facts proved; 0.0046s
+[BMC-FACTOR] Edge 1->2: 1 factored disjunctions
+[BMC-OPT] Depth 2: sat; 0.0295s
+[1;91m✘ Checked property violated at depth 2[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= branch_1 (mkBranch "feature" "c1"))
+  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "open" ""))
+  /\ (= pr_live_0 true)
+  /\ (= review_0 (mkReview "r1" "pr1" "alice" "c1" true))
+  /\ (= review_1 (mkReview "_review_slot_0__" "" "" "" false))
+  /\ (= review_live_0 true)
+  /\ (= review_live_1 false)
+
+   --->
+
+  /\ (= actor "bob")
+  /\ (= request (mkActionRequest "bob" "branch.push" "feature" "c2" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= branch_1 (mkBranch "feature" "c2"))
+  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "open" ""))
+  /\ (= pr_live_0 true)
+  /\ (= review_0 (mkReview "r1" "pr1" "alice" "c1" true))
+  /\ (= review_1 (mkReview "_review_slot_0__" "" "" "" false))
+  /\ (= review_live_0 true)
+  /\ (= review_live_1 false)
+
+   --->
+
+[1;91m  /\ (= actor "bob")[0m
+[1;91m  /\ (= request (mkActionRequest "bob" "pull_request.merge" "pr1" "" "" false))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c2"))[0m
+[1;91m  /\ (= branch_1 (mkBranch "feature" "c2"))[0m
+[1;91m  /\ (= pr_0 (mkPullRequest "pr1" "bob" "feature" "main" "merged" "c2"))[0m
+[1;91m  /\ (= pr_live_0 true)[0m
+[1;91m  /\ (= review_0 (mkReview "r1" "pr1" "alice" "c1" true))[0m
+[1;91m  /\ (= review_1 (mkReview "_review_slot_0__" "" "" "" false))[0m
+[1;91m  /\ (= review_live_0 true)[0m
+[1;91m  /\ (= review_live_1 false)[0m
+
+[SOLVE] Solving time: 0.0579 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 10_push_then_stale_merge | protected_branch_integrity ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/10_push_then_stale_merge.json --property protected_branch_integrity --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 8 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/8
+[STRUCTURAL] Case 1, guard 1/1
+[STRUCTURAL] Case 1, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 1/8 proved
+[STRUCTURAL] Checking case 2/8
+[STRUCTURAL] Case 2, guard 1/1
+[STRUCTURAL] Case 2, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 2/8 proved
+[STRUCTURAL] Checking case 3/8
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 3/8 proved
+[STRUCTURAL] Checking case 4/8
+[STRUCTURAL] Case 4/8 proved
+[STRUCTURAL] Checking case 5/8
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5/8 proved
+[STRUCTURAL] Checking case 6/8
+[STRUCTURAL] Missing explicit assignments; fallback
+[BMC-OPT] Property dependencies: 4 state variables
+[BMC-OPT] Final-edge alternatives: 5/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 3/3 Boolean facts proved; 0.0007s
+[BMC-OPT] Depth 0: unsat; 0.0019s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 2/3 Boolean facts proved; 0.0037s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: unsat; 0.0122s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[K-IND] Checking inductive step k=1
+[K-IND] Split into 8 obligations
+[K-IND] Checking obligation 1/8
+[K-IND] Checking obligation 2/8
+[K-IND] Checking obligation 3/8
+[K-IND] Checking obligation 4/8
+[K-IND] Checking obligation 5/8
+[K-IND] Checking obligation 6/8
+[K-IND] Checking obligation 7/8
+[K-IND] Checking obligation 8/8
+[1;92m✔ SAFE: base cases through depth 1 and induction at k=1 are UNSAT.[0m
+
+[SOLVE] Solving time: 0.0850 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+============================================================
+RUNNING: 11_force_push_exception.sh
+============================================================
+
+=== 11_force_push_exception | protected_branch_integrity ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/11_force_push_exception.json --property protected_branch_integrity --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[BMC-OPT] Property dependencies: 1 state variables
+[BMC-OPT] Final-edge alternatives: 5/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 0/0 Boolean facts proved; 0.0002s
+[BMC-OPT] Depth 0: unsat; 0.0006s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 0/0 Boolean facts proved; 0.0017s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: sat; 0.0061s
+[1;91m✘ Checked property violated at depth 1[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+
+   --->
+
+[1;91m  /\ (= actor "bob")[0m
+[1;91m  /\ (= request (mkActionRequest "bob" "branch.force_push" "main" "c1" "" false))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c1"))[0m
+
+[SOLVE] Solving time: 0.0120 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 11_force_push_exception | trusted_branch_author ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/11_force_push_exception.json --property trusted_branch_author --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,teams\,extra_writers
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 8 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/8
+[STRUCTURAL] Case 1, guard 1/1
+[STRUCTURAL] Case 1, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 1/8 proved
+[STRUCTURAL] Checking case 2/8
+[STRUCTURAL] Case 2, guard 1/1
+[STRUCTURAL] Case 2, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 2/8 proved
+[STRUCTURAL] Checking case 3/8
+[STRUCTURAL] Missing explicit assignments; fallback
+[BMC-OPT] Property dependencies: 1 state variables
+[BMC-OPT] Final-edge alternatives: 5/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 0/0 Boolean facts proved; 0.0002s
+[BMC-OPT] Depth 0: unsat; 0.0006s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 0/0 Boolean facts proved; 0.0016s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: unsat; 0.0038s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[K-IND] Checking inductive step k=1
+[K-IND] Split into 8 obligations
+[K-IND] Checking obligation 1/8
+[K-IND] Checking obligation 2/8
+[K-IND] Checking obligation 3/8
+[K-IND] Checking obligation 4/8
+[K-IND] Checking obligation 5/8
+[K-IND] Checking obligation 6/8
+[K-IND] Checking obligation 7/8
+[K-IND] Checking obligation 8/8
+[1;92m✔ SAFE: base cases through depth 1 and induction at k=1 are UNSAT.[0m
+
+[SOLVE] Solving time: 0.0213 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+============================================================
+RUNNING: 12_create_approve_merge.sh
+============================================================
+
+=== 12_create_approve_merge | fresh_review_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/12_create_approve_merge.json --property fresh_review_on_merge --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live\,reviews\,review_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 8 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/8
+[STRUCTURAL] Case 1/8 proved
+[STRUCTURAL] Checking case 2/8
+[STRUCTURAL] Case 2/8 proved
+[STRUCTURAL] Checking case 3/8
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3/8 proved
+[STRUCTURAL] Checking case 4/8
+[STRUCTURAL] Case 4, guard 1/1
+[STRUCTURAL] Case 4/8 proved
+[STRUCTURAL] Checking case 5/8
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5/8 proved
+[STRUCTURAL] Checking case 6/8
+[STRUCTURAL] Case 6/8 proved
+[STRUCTURAL] Checking case 7/8
+[STRUCTURAL] Case 7/8 proved
+[STRUCTURAL] Checking case 8/8
+[STRUCTURAL] Case 8/8 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 20 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0164 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 12_create_approve_merge | protected_branch_integrity ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/12_create_approve_merge.json --property protected_branch_integrity --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 8 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/8
+[STRUCTURAL] Case 1, guard 1/1
+[STRUCTURAL] Case 1, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 1/8 proved
+[STRUCTURAL] Checking case 2/8
+[STRUCTURAL] Case 2, guard 1/1
+[STRUCTURAL] Case 2, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 2/8 proved
+[STRUCTURAL] Checking case 3/8
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 3/8 proved
+[STRUCTURAL] Checking case 4/8
+[STRUCTURAL] Case 4/8 proved
+[STRUCTURAL] Checking case 5/8
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 5/8 proved
+[STRUCTURAL] Checking case 6/8
+[STRUCTURAL] Case 6/8 proved
+[STRUCTURAL] Checking case 7/8
+[STRUCTURAL] Case 7/8 proved
+[STRUCTURAL] Checking case 8/8
+[STRUCTURAL] Case 8/8 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 22 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0402 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 12_create_approve_merge | valid_message_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/12_create_approve_merge.json --property valid_message_on_merge --depth 3 --base-k-step 3 --no-lemmas --incremental-bmc --split-induction --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=3, increment=1, maximum k=3
+[BMC-OPT] Property dependencies: 2 state variables
+[BMC-OPT] Final-edge alternatives: 2/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 3/3 Boolean facts proved; 0.0007s
+[BMC-OPT] Depth 0: unsat; 0.0020s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 1/3 Boolean facts proved; 0.0039s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC-OPT] Depth 1: unsat; 0.0062s
+[BMC-FACTOR] Edge 0->1: 1 factored disjunctions
+[BMC]   Checking state at depth 2
+[BMC-REACH] Depth 2: 0/3 Boolean facts proved; 0.0038s
+[BMC-FACTOR] Edge 1->2: 1 factored disjunctions
+[BMC-OPT] Depth 2: unsat; 0.0212s
+[BMC-FACTOR] Edge 1->2: 1 factored disjunctions
+[BMC]   Checking state at depth 3
+[BMC-REACH] Depth 3: 0/3 Boolean facts proved; 0.0061s
+[BMC-FACTOR] Edge 2->3: 1 factored disjunctions
+[BMC-OPT] Depth 3: sat; 0.0365s
+[1;91m✘ Checked property violated at depth 3[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= branch_1 (mkBranch "feature" "c1"))
+  /\ (= pr_0 (mkPullRequest "_pr_slot_0__" "" "" "" "unused" ""))
+  /\ (= pr_live_0 false)
+
+   --->
+
+  /\ (= actor "bob")
+  /\ (= request (mkActionRequest "bob" "pull_request.create" "_pr_slot_0__" "feature" "main" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= branch_1 (mkBranch "feature" "c1"))
+  /\ (= pr_0 (mkPullRequest "_pr_slot_0__" "bob" "feature" "main" "open" ""))
+  /\ (= pr_live_0 true)
+
+   --->
+
+  /\ (= actor "alice")
+  /\ (= request (mkActionRequest "alice" "pull_request.approve" "_pr_slot_0__" "_review_slot_0__" "" false))
+  /\ (= branch_0 (mkBranch "main" "c0"))
+  /\ (= branch_1 (mkBranch "feature" "c1"))
+  /\ (= pr_0 (mkPullRequest "_pr_slot_0__" "bob" "feature" "main" "open" ""))
+  /\ (= pr_live_0 true)
+
+   --->
+
+[1;91m  /\ (= actor "bob")[0m
+[1;91m  /\ (= request (mkActionRequest "bob" "pull_request.merge" "_pr_slot_0__" "" "" false))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c1"))[0m
+[1;91m  /\ (= branch_1 (mkBranch "feature" "c1"))[0m
+[1;91m  /\ (= pr_0 (mkPullRequest "_pr_slot_0__" "bob" "feature" "main" "merged" "c1"))[0m
+[1;91m  /\ (= pr_live_0 true)[0m
+
+[SOLVE] Solving time: 0.0817 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+============================================================
+RUNNING: 13_large_safe_fresh_reviews.sh
+============================================================
+
+=== 13_large_safe_fresh_reviews | fresh_review_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/13_large_safe_fresh_reviews.json --property fresh_review_on_merge --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 60000 --cex-vars actor\,request\,branches\,prs\,pr_live\,reviews\,review_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[STRUCTURAL] Expanded 8 transition cases into 75 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/75
+[STRUCTURAL] Case 1/75 proved
+[STRUCTURAL] Checking case 2/75
+[STRUCTURAL] Case 2/75 proved
+[STRUCTURAL] Checking case 3/75
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3/75 proved
+[STRUCTURAL] Checking case 4/75
+[STRUCTURAL] Case 4, guard 1/1
+[STRUCTURAL] Case 4/75 proved
+[STRUCTURAL] Checking case 5/75
+[STRUCTURAL] Case 5, guard 1/1
+[STRUCTURAL] Case 5/75 proved
+[STRUCTURAL] Checking case 6/75
+[STRUCTURAL] Case 6, guard 1/1
+[STRUCTURAL] Case 6/75 proved
+[STRUCTURAL] Checking case 7/75
+[STRUCTURAL] Case 7, guard 1/1
+[STRUCTURAL] Case 7/75 proved
+[STRUCTURAL] Checking case 8/75
+[STRUCTURAL] Case 8, guard 1/1
+[STRUCTURAL] Case 8/75 proved
+[STRUCTURAL] Checking case 9/75
+[STRUCTURAL] Case 9, guard 1/1
+[STRUCTURAL] Case 9/75 proved
+[STRUCTURAL] Checking case 10/75
+[STRUCTURAL] Case 10, guard 1/1
+[STRUCTURAL] Case 10/75 proved
+[STRUCTURAL] Checking case 11/75
+[STRUCTURAL] Case 11, guard 1/1
+[STRUCTURAL] Case 11/75 proved
+[STRUCTURAL] Checking case 12/75
+[STRUCTURAL] Case 12, guard 1/1
+[STRUCTURAL] Case 12/75 proved
+[STRUCTURAL] Checking case 13/75
+[STRUCTURAL] Case 13, guard 1/1
+[STRUCTURAL] Case 13/75 proved
+[STRUCTURAL] Checking case 14/75
+[STRUCTURAL] Case 14, guard 1/1
+[STRUCTURAL] Case 14/75 proved
+[STRUCTURAL] Checking case 15/75
+[STRUCTURAL] Case 15, guard 1/1
+[STRUCTURAL] Case 15/75 proved
+[STRUCTURAL] Checking case 16/75
+[STRUCTURAL] Case 16, guard 1/1
+[STRUCTURAL] Case 16/75 proved
+[STRUCTURAL] Checking case 17/75
+[STRUCTURAL] Case 17, guard 1/1
+[STRUCTURAL] Case 17/75 proved
+[STRUCTURAL] Checking case 18/75
+[STRUCTURAL] Case 18, guard 1/1
+[STRUCTURAL] Case 18/75 proved
+[STRUCTURAL] Checking case 19/75
+[STRUCTURAL] Case 19/75 proved
+[STRUCTURAL] Checking case 20/75
+[STRUCTURAL] Case 20, guard 1/1
+[STRUCTURAL] Case 20, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 20, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 20/75 proved
+[STRUCTURAL] Checking case 21/75
+[STRUCTURAL] Case 21, guard 1/1
+[STRUCTURAL] Case 21, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 21, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 21/75 proved
+[STRUCTURAL] Checking case 22/75
+[STRUCTURAL] Case 22, guard 1/1
+[STRUCTURAL] Case 22, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 22, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 22/75 proved
+[STRUCTURAL] Checking case 23/75
+[STRUCTURAL] Case 23, guard 1/1
+[STRUCTURAL] Case 23, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 23, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 23/75 proved
+[STRUCTURAL] Checking case 24/75
+[STRUCTURAL] Case 24, guard 1/1
+[STRUCTURAL] Case 24, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 24, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 24/75 proved
+[STRUCTURAL] Checking case 25/75
+[STRUCTURAL] Case 25, guard 1/1
+[STRUCTURAL] Case 25, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 25, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 25/75 proved
+[STRUCTURAL] Checking case 26/75
+[STRUCTURAL] Case 26, guard 1/1
+[STRUCTURAL] Case 26, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 26, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 26/75 proved
+[STRUCTURAL] Checking case 27/75
+[STRUCTURAL] Case 27, guard 1/1
+[STRUCTURAL] Case 27, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 27, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 27/75 proved
+[STRUCTURAL] Checking case 28/75
+[STRUCTURAL] Case 28, guard 1/1
+[STRUCTURAL] Case 28, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 28, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 28/75 proved
+[STRUCTURAL] Checking case 29/75
+[STRUCTURAL] Case 29, guard 1/1
+[STRUCTURAL] Case 29, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 29, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 29/75 proved
+[STRUCTURAL] Checking case 30/75
+[STRUCTURAL] Case 30, guard 1/1
+[STRUCTURAL] Case 30, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 30, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 30/75 proved
+[STRUCTURAL] Checking case 31/75
+[STRUCTURAL] Case 31, guard 1/1
+[STRUCTURAL] Case 31, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 31, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 31/75 proved
+[STRUCTURAL] Checking case 32/75
+[STRUCTURAL] Case 32, guard 1/1
+[STRUCTURAL] Case 32, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 32, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 32/75 proved
+[STRUCTURAL] Checking case 33/75
+[STRUCTURAL] Case 33, guard 1/1
+[STRUCTURAL] Case 33, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 33, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 33/75 proved
+[STRUCTURAL] Checking case 34/75
+[STRUCTURAL] Case 34, guard 1/1
+[STRUCTURAL] Case 34, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 34, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 34/75 proved
+[STRUCTURAL] Checking case 35/75
+[STRUCTURAL] Case 35, guard 1/1
+[STRUCTURAL] Case 35, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 35, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 35/75 proved
+[STRUCTURAL] Checking case 36/75
+[STRUCTURAL] Case 36/75 proved
+[STRUCTURAL] Checking case 37/75
+[STRUCTURAL] Case 37/75 proved
+[STRUCTURAL] Checking case 38/75
+[STRUCTURAL] Case 38/75 proved
+[STRUCTURAL] Checking case 39/75
+[STRUCTURAL] Case 39/75 proved
+[STRUCTURAL] Checking case 40/75
+[STRUCTURAL] Case 40/75 proved
+[STRUCTURAL] Checking case 41/75
+[STRUCTURAL] Case 41/75 proved
+[STRUCTURAL] Checking case 42/75
+[STRUCTURAL] Case 42/75 proved
+[STRUCTURAL] Checking case 43/75
+[STRUCTURAL] Case 43/75 proved
+[STRUCTURAL] Checking case 44/75
+[STRUCTURAL] Case 44/75 proved
+[STRUCTURAL] Checking case 45/75
+[STRUCTURAL] Case 45/75 proved
+[STRUCTURAL] Checking case 46/75
+[STRUCTURAL] Case 46/75 proved
+[STRUCTURAL] Checking case 47/75
+[STRUCTURAL] Case 47/75 proved
+[STRUCTURAL] Checking case 48/75
+[STRUCTURAL] Case 48/75 proved
+[STRUCTURAL] Checking case 49/75
+[STRUCTURAL] Case 49/75 proved
+[STRUCTURAL] Checking case 50/75
+[STRUCTURAL] Case 50/75 proved
+[STRUCTURAL] Checking case 51/75
+[STRUCTURAL] Case 51/75 proved
+[STRUCTURAL] Checking case 52/75
+[STRUCTURAL] Case 52/75 proved
+[STRUCTURAL] Checking case 53/75
+[STRUCTURAL] Case 53/75 proved
+[STRUCTURAL] Checking case 54/75
+[STRUCTURAL] Case 54/75 proved
+[STRUCTURAL] Checking case 55/75
+[STRUCTURAL] Case 55/75 proved
+[STRUCTURAL] Checking case 56/75
+[STRUCTURAL] Case 56/75 proved
+[STRUCTURAL] Checking case 57/75
+[STRUCTURAL] Case 57/75 proved
+[STRUCTURAL] Checking case 58/75
+[STRUCTURAL] Case 58/75 proved
+[STRUCTURAL] Checking case 59/75
+[STRUCTURAL] Case 59/75 proved
+[STRUCTURAL] Checking case 60/75
+[STRUCTURAL] Case 60/75 proved
+[STRUCTURAL] Checking case 61/75
+[STRUCTURAL] Case 61/75 proved
+[STRUCTURAL] Checking case 62/75
+[STRUCTURAL] Case 62/75 proved
+[STRUCTURAL] Checking case 63/75
+[STRUCTURAL] Case 63/75 proved
+[STRUCTURAL] Checking case 64/75
+[STRUCTURAL] Case 64/75 proved
+[STRUCTURAL] Checking case 65/75
+[STRUCTURAL] Case 65/75 proved
+[STRUCTURAL] Checking case 66/75
+[STRUCTURAL] Case 66/75 proved
+[STRUCTURAL] Checking case 67/75
+[STRUCTURAL] Case 67/75 proved
+[STRUCTURAL] Checking case 68/75
+[STRUCTURAL] Case 68/75 proved
+[STRUCTURAL] Checking case 69/75
+[STRUCTURAL] Case 69/75 proved
+[STRUCTURAL] Checking case 70/75
+[STRUCTURAL] Case 70/75 proved
+[STRUCTURAL] Checking case 71/75
+[STRUCTURAL] Case 71/75 proved
+[STRUCTURAL] Checking case 72/75
+[STRUCTURAL] Case 72/75 proved
+[STRUCTURAL] Checking case 73/75
+[STRUCTURAL] Case 73/75 proved
+[STRUCTURAL] Checking case 74/75
+[STRUCTURAL] Case 74, guard 1/9
+[STRUCTURAL] Case 74, guard 1/9, row 1/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 2/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 3/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 4/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 5/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 6/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 7/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 8/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 9/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 10/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 11/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 12/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 13/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 14/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 15/16: full local SMT query
+[STRUCTURAL] Case 74, guard 1/9, row 16/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9
+[STRUCTURAL] Case 74, guard 2/9, row 1/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 2/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 3/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 4/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 5/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 6/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 7/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 8/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 9/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 10/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 11/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 12/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 13/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 14/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 15/16: full local SMT query
+[STRUCTURAL] Case 74, guard 2/9, row 16/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9
+[STRUCTURAL] Case 74, guard 3/9, row 1/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 2/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 3/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 4/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 5/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 6/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 7/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 8/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 9/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 10/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 11/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 12/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 13/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 14/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 15/16: full local SMT query
+[STRUCTURAL] Case 74, guard 3/9, row 16/16: full local SMT query
+[STRUCTURAL] Case 74, guard 4/9
+[STRUCTURAL] Case 74, guard 5/9
+[STRUCTURAL] Case 74, guard 6/9
+[STRUCTURAL] Case 74, guard 7/9
+[STRUCTURAL] Case 74, guard 8/9
+[STRUCTURAL] Case 74, guard 9/9
+[STRUCTURAL] Case 74/75 proved
+[STRUCTURAL] Checking case 75/75
+[STRUCTURAL] Case 75, guard 1/1
+[STRUCTURAL] Case 75, guard 1/1, row 1/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 2/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 3/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 4/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 5/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 6/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 7/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 8/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 9/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 10/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 11/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 12/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 13/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 14/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 15/16: reduced SMT query
+[STRUCTURAL] Case 75, guard 1/1, row 16/16: reduced SMT query
+[STRUCTURAL] Case 75/75 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 433 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 161.1186 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+============================================================
+RUNNING: 14_large_unsafe_ci_spoof.sh
+============================================================
+
+=== 14_large_unsafe_ci_spoof | trusted_ci_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/14_large_unsafe_ci_spoof.json --property trusted_ci_on_merge --depth 6 --base-k-step 6 --no-lemmas --incremental-bmc --split-induction --trusted-issuer ci-bot --ci-context ci --cex-vars actor\,request\,branches\,prs\,pr_live\,reviews\,review_live\,checks\,check_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=6, increment=1, maximum k=6
+[BMC-OPT] Property dependencies: 78 state variables
+[BMC-OPT] Final-edge alternatives: 3/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 62/62 Boolean facts proved; 0.0072s
+[BMC-OPT] Depth 0: unsat; 0.1355s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 60/62 Boolean facts proved; 0.1340s
+[BMC-FACTOR] Edge 0->1: 4 factored disjunctions
+[BMC-OPT] Depth 1: unsat; 0.2670s
+[BMC-FACTOR] Edge 0->1: 4 factored disjunctions
+[BMC]   Checking state at depth 2
+[BMC-REACH] Depth 2: 57/62 Boolean facts proved; 0.1465s
+[BMC-FACTOR] Edge 1->2: 4 factored disjunctions
+[BMC-OPT] Depth 2: unsat; 0.9187s
+[BMC-FACTOR] Edge 1->2: 4 factored disjunctions
+[BMC]   Checking state at depth 3
+[BMC-REACH] Depth 3: 54/62 Boolean facts proved; 0.1453s
+[BMC-FACTOR] Edge 2->3: 4 factored disjunctions
+[BMC-OPT] Depth 3: unsat; 3.2168s
+[BMC-FACTOR] Edge 2->3: 4 factored disjunctions
+[BMC]   Checking state at depth 4
+[BMC-REACH] Depth 4: 51/62 Boolean facts proved; 0.1768s
+[BMC-FACTOR] Edge 3->4: 4 factored disjunctions
+[BMC-OPT] Depth 4: unsat; 18.6820s
+[BMC-FACTOR] Edge 3->4: 4 factored disjunctions
+[BMC]   Checking state at depth 5
+[BMC-REACH] Depth 5: 48/62 Boolean facts proved; 0.2540s
+[BMC-FACTOR] Edge 4->5: 4 factored disjunctions
+[BMC-OPT] Depth 5: unsat; 100.2815s
+[BMC-FACTOR] Edge 4->5: 4 factored disjunctions
+[BMC]   Checking state at depth 6
+[BMC-REACH] Depth 6: 45/62 Boolean facts proved; 0.2155s
+[BMC-FACTOR] Edge 5->6: 4 factored disjunctions
+[BMC-OPT] Depth 6: sat; 33.1540s
+[1;91m✘ Checked property violated at depth 6[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c00"))
+  /\ (= branch_1 (mkBranch "feature_00" "c10"))
+  /\ (= branch_2 (mkBranch "feature_01" "c11"))
+  /\ (= branch_3 (mkBranch "feature_02" "c12"))
+  /\ (= branch_4 (mkBranch "feature_03" "c13"))
+  /\ (= branch_5 (mkBranch "feature_04" "c14"))
+  /\ (= branch_6 (mkBranch "feature_05" "c15"))
+  /\ (= branch_7 (mkBranch "feature_06" "c16"))
+  /\ (= branch_8 (mkBranch "feature_07" "c17"))
+  /\ (= branch_9 (mkBranch "feature_08" "c18"))
+  /\ (= branch_10 (mkBranch "feature_09" "c19"))
+  /\ (= branch_11 (mkBranch "feature_10" "c20"))
+  /\ (= branch_12 (mkBranch "feature_11" "c21"))
+  /\ (= branch_13 (mkBranch "feature_12" "c22"))
+  /\ (= branch_14 (mkBranch "feature_13" "c23"))
+  /\ (= branch_15 (mkBranch "feature_14" "c24"))
+  /\ (= branch_16 (mkBranch "feature_15" "c25"))
+  /\ (= pr_0 (mkPullRequest "_pr_slot_0__" "" "" "" "unused" ""))
+  /\ (= pr_1 (mkPullRequest "_pr_slot_1__" "" "" "" "unused" ""))
+  /\ (= pr_2 (mkPullRequest "_pr_slot_2__" "" "" "" "unused" ""))
+  /\ (= pr_3 (mkPullRequest "_pr_slot_3__" "" "" "" "unused" ""))
+  /\ (= pr_4 (mkPullRequest "_pr_slot_4__" "" "" "" "unused" ""))
+  /\ (= pr_5 (mkPullRequest "_pr_slot_5__" "" "" "" "unused" ""))
+  /\ (= pr_6 (mkPullRequest "_pr_slot_6__" "" "" "" "unused" ""))
+  /\ (= pr_7 (mkPullRequest "_pr_slot_7__" "" "" "" "unused" ""))
+  /\ (= pr_8 (mkPullRequest "_pr_slot_8__" "" "" "" "unused" ""))
+  /\ (= pr_9 (mkPullRequest "_pr_slot_9__" "" "" "" "unused" ""))
+  /\ (= pr_10 (mkPullRequest "_pr_slot_10__" "" "" "" "unused" ""))
+  /\ (= pr_11 (mkPullRequest "_pr_slot_11__" "" "" "" "unused" ""))
+  /\ (= pr_12 (mkPullRequest "_pr_slot_12__" "" "" "" "unused" ""))
+  /\ (= pr_live_0 false)
+  /\ (= pr_live_1 false)
+  /\ (= pr_live_2 false)
+  /\ (= pr_live_3 false)
+  /\ (= pr_live_4 false)
+  /\ (= pr_live_5 false)
+  /\ (= pr_live_6 false)
+  /\ (= pr_live_7 false)
+  /\ (= pr_live_8 false)
+  /\ (= pr_live_9 false)
+  /\ (= pr_live_10 false)
+  /\ (= pr_live_11 false)
+  /\ (= pr_live_12 false)
+  /\ (= review_0 (mkReview "_review_slot_0__" "" "" "" false))
+  /\ (= review_1 (mkReview "_review_slot_1__" "" "" "" false))
+  /\ (= review_2 (mkReview "_review_slot_2__" "" "" "" false))
+  /\ (= review_3 (mkReview "_review_slot_3__" "" "" "" false))
+  /\ (= review_4 (mkReview "_review_slot_4__" "" "" "" false))
+  /\ (= review_5 (mkReview "_review_slot_5__" "" "" "" false))
+  /\ (= review_6 (mkReview "_review_slot_6__" "" "" "" false))
+  /\ (= review_7 (mkReview "_review_slot_7__" "" "" "" false))
+  /\ (= review_8 (mkReview "_review_slot_8__" "" "" "" false))
+  /\ (= review_9 (mkReview "_review_slot_9__" "" "" "" false))
+  /\ (= review_10 (mkReview "_review_slot_10__" "" "" "" false))
+  /\ (= review_11 (mkReview "_review_slot_11__" "" "" "" false))
+  /\ (= review_12 (mkReview "_review_slot_12__" "" "" "" false))
+  /\ (= review_13 (mkReview "_review_slot_13__" "" "" "" false))
+  /\ (= review_14 (mkReview "_review_slot_14__" "" "" "" false))
+  /\ (= review_15 (mkReview "_review_slot_15__" "" "" "" false))
+  /\ (= review_16 (mkReview "_review_slot_16__" "" "" "" false))
+  /\ (= review_17 (mkReview "_review_slot_17__" "" "" "" false))
+  /\ (= review_18 (mkReview "_review_slot_18__" "" "" "" false))
+  /\ (= review_19 (mkReview "_review_slot_19__" "" "" "" false))
+  /\ (= review_20 (mkReview "_review_slot_20__" "" "" "" false))
+  /\ (= review_21 (mkReview "_review_slot_21__" "" "" "" false))
+  /\ (= review_22 (mkReview "_review_slot_22__" "" "" "" false))
+  /\ (= review_live_0 false)
+  /\ (= review_live_1 false)
+  /\ (= review_live_2 false)
+  /\ (= review_live_3 false)
+  /\ (= review_live_4 false)
+  /\ (= review_live_5 false)
+  /\ (= review_live_6 false)
+  /\ (= review_live_7 false)
+  /\ (= review_live_8 false)
+  /\ (= review_live_9 false)
+  /\ (= review_live_10 false)
+  /\ (= review_live_11 false)
+  /\ (= review_live_12 false)
+  /\ (= review_live_13 false)
+  /\ (= review_live_14 false)
+  /\ (= review_live_15 false)
+  /\ (= review_live_16 false)
+  /\ (= review_live_17 false)
+  /\ (= review_live_18 false)
+  /\ (= review_live_19 false)
+  /\ (= review_live_20 false)
+  /\ (= review_live_21 false)
+  /\ (= review_live_22 false)
+  /\ (= check_0 (mkCheck "noise_00" "c28" "audit" "erin" false))
+  /\ (= check_1 (mkCheck "noise_01" "c29" "lint" "user_00" true))
+  /\ (= check_2 (mkCheck "noise_02" "c30" "audit" "erin" true))
+  /\ (= check_3 (mkCheck "noise_03" "c31" "lint" "user_00" false))
+  /\ (= check_4 (mkCheck "noise_04" "c32" "audit" "erin" true))
+  /\ (= check_5 (mkCheck "noise_05" "c33" "lint" "user_00" true))
+  /\ (= check_6 (mkCheck "noise_06" "c34" "audit" "erin" false))
+  /\ (= check_7 (mkCheck "noise_07" "c35" "lint" "user_00" true))
+  /\ (= check_8 (mkCheck "noise_08" "c36" "audit" "erin" true))
+  /\ (= check_9 (mkCheck "noise_09" "c37" "lint" "user_00" false))
+  /\ (= check_10 (mkCheck "_check_slot_0__" "" "" "" false))
+  /\ (= check_11 (mkCheck "_check_slot_1__" "" "" "" false))
+  /\ (= check_12 (mkCheck "_check_slot_2__" "" "" "" false))
+  /\ (= check_13 (mkCheck "_check_slot_3__" "" "" "" false))
+  /\ (= check_14 (mkCheck "_check_slot_4__" "" "" "" false))
+  /\ (= check_15 (mkCheck "_check_slot_5__" "" "" "" false))
+  /\ (= check_16 (mkCheck "_check_slot_6__" "" "" "" false))
+  /\ (= check_17 (mkCheck "_check_slot_7__" "" "" "" false))
+  /\ (= check_18 (mkCheck "_check_slot_8__" "" "" "" false))
+  /\ (= check_19 (mkCheck "_check_slot_9__" "" "" "" false))
+  /\ (= check_20 (mkCheck "_check_slot_10__" "" "" "" false))
+  /\ (= check_21 (mkCheck "_check_slot_11__" "" "" "" false))
+  /\ (= check_22 (mkCheck "_check_slot_12__" "" "" "" false))
+  /\ (= check_23 (mkCheck "_check_slot_13__" "" "" "" false))
+  /\ (= check_24 (mkCheck "_check_slot_14__" "" "" "" false))
+  /\ (= check_25 (mkCheck "_check_slot_15__" "" "" "" false))
+  /\ (= check_live_0 true)
+  /\ (= check_live_1 true)
+  /\ (= check_live_2 true)
+  /\ (= check_live_3 true)
+  /\ (= check_live_4 true)
+  /\ (= check_live_5 true)
+  /\ (= check_live_6 true)
+  /\ (= check_live_7 true)
+  /\ (= check_live_8 true)
+  /\ (= check_live_9 true)
+  /\ (= check_live_10 false)
+  /\ (= check_live_11 false)
+  /\ (= check_live_12 false)
+  /\ (= check_live_13 false)
+  /\ (= check_live_14 false)
+  /\ (= check_live_15 false)
+  /\ (= check_live_16 false)
+  /\ (= check_live_17 false)
+  /\ (= check_live_18 false)
+  /\ (= check_live_19 false)
+  /\ (= check_live_20 false)
+  /\ (= check_live_21 false)
+  /\ (= check_live_22 false)
+  /\ (= check_live_23 false)
+  /\ (= check_live_24 false)
+  /\ (= check_live_25 false)
+
+   --->
+
+  /\ (= actor "user_21")
+  /\ (= request (mkActionRequest "user_21" "pull_request.create" "_pr_slot_0__" "feature_15" "main" false))
+  /\ (= branch_0 (mkBranch "main" "c00"))
+  /\ (= branch_1 (mkBranch "feature_00" "c10"))
+  /\ (= branch_2 (mkBranch "feature_01" "c11"))
+  /\ (= branch_3 (mkBranch "feature_02" "c12"))
+  /\ (= branch_4 (mkBranch "feature_03" "c13"))
+  /\ (= branch_5 (mkBranch "feature_04" "c14"))
+  /\ (= branch_6 (mkBranch "feature_05" "c15"))
+  /\ (= branch_7 (mkBranch "feature_06" "c16"))
+  /\ (= branch_8 (mkBranch "feature_07" "c17"))
+  /\ (= branch_9 (mkBranch "feature_08" "c18"))
+  /\ (= branch_10 (mkBranch "feature_09" "c19"))
+  /\ (= branch_11 (mkBranch "feature_10" "c20"))
+  /\ (= branch_12 (mkBranch "feature_11" "c21"))
+  /\ (= branch_13 (mkBranch "feature_12" "c22"))
+  /\ (= branch_14 (mkBranch "feature_13" "c23"))
+  /\ (= branch_15 (mkBranch "feature_14" "c24"))
+  /\ (= branch_16 (mkBranch "feature_15" "c25"))
+  /\ (= pr_0 (mkPullRequest "_pr_slot_0__" "user_21" "feature_15" "main" "open" ""))
+  /\ (= pr_1 (mkPullRequest "_pr_slot_1__" "" "" "" "unused" ""))
+  /\ (= pr_2 (mkPullRequest "_pr_slot_2__" "" "" "" "unused" ""))
+  /\ (= pr_3 (mkPullRequest "_pr_slot_3__" "" "" "" "unused" ""))
+  /\ (= pr_4 (mkPullRequest "_pr_slot_4__" "" "" "" "unused" ""))
+  /\ (= pr_5 (mkPullRequest "_pr_slot_5__" "" "" "" "unused" ""))
+  /\ (= pr_6 (mkPullRequest "_pr_slot_6__" "" "" "" "unused" ""))
+  /\ (= pr_7 (mkPullRequest "_pr_slot_7__" "" "" "" "unused" ""))
+  /\ (= pr_8 (mkPullRequest "_pr_slot_8__" "" "" "" "unused" ""))
+  /\ (= pr_9 (mkPullRequest "_pr_slot_9__" "" "" "" "unused" ""))
+  /\ (= pr_10 (mkPullRequest "_pr_slot_10__" "" "" "" "unused" ""))
+  /\ (= pr_11 (mkPullRequest "_pr_slot_11__" "" "" "" "unused" ""))
+  /\ (= pr_12 (mkPullRequest "_pr_slot_12__" "" "" "" "unused" ""))
+  /\ (= pr_live_0 true)
+  /\ (= pr_live_1 false)
+  /\ (= pr_live_2 false)
+  /\ (= pr_live_3 false)
+  /\ (= pr_live_4 false)
+  /\ (= pr_live_5 false)
+  /\ (= pr_live_6 false)
+  /\ (= pr_live_7 false)
+  /\ (= pr_live_8 false)
+  /\ (= pr_live_9 false)
+  /\ (= pr_live_10 false)
+  /\ (= pr_live_11 false)
+  /\ (= pr_live_12 false)
+  /\ (= review_0 (mkReview "_review_slot_0__" "" "" "" false))
+  /\ (= review_1 (mkReview "_review_slot_1__" "" "" "" false))
+  /\ (= review_2 (mkReview "_review_slot_2__" "" "" "" false))
+  /\ (= review_3 (mkReview "_review_slot_3__" "" "" "" false))
+  /\ (= review_4 (mkReview "_review_slot_4__" "" "" "" false))
+  /\ (= review_5 (mkReview "_review_slot_5__" "" "" "" false))
+  /\ (= review_6 (mkReview "_review_slot_6__" "" "" "" false))
+  /\ (= review_7 (mkReview "_review_slot_7__" "" "" "" false))
+  /\ (= review_8 (mkReview "_review_slot_8__" "" "" "" false))
+  /\ (= review_9 (mkReview "_review_slot_9__" "" "" "" false))
+  /\ (= review_10 (mkReview "_review_slot_10__" "" "" "" false))
+  /\ (= review_11 (mkReview "_review_slot_11__" "" "" "" false))
+  /\ (= review_12 (mkReview "_review_slot_12__" "" "" "" false))
+  /\ (= review_13 (mkReview "_review_slot_13__" "" "" "" false))
+  /\ (= review_14 (mkReview "_review_slot_14__" "" "" "" false))
+  /\ (= review_15 (mkReview "_review_slot_15__" "" "" "" false))
+  /\ (= review_16 (mkReview "_review_slot_16__" "" "" "" false))
+  /\ (= review_17 (mkReview "_review_slot_17__" "" "" "" false))
+  /\ (= review_18 (mkReview "_review_slot_18__" "" "" "" false))
+  /\ (= review_19 (mkReview "_review_slot_19__" "" "" "" false))
+  /\ (= review_20 (mkReview "_review_slot_20__" "" "" "" false))
+  /\ (= review_21 (mkReview "_review_slot_21__" "" "" "" false))
+  /\ (= review_22 (mkReview "_review_slot_22__" "" "" "" false))
+  /\ (= review_live_0 false)
+  /\ (= review_live_1 false)
+  /\ (= review_live_2 false)
+  /\ (= review_live_3 false)
+  /\ (= review_live_4 false)
+  /\ (= review_live_5 false)
+  /\ (= review_live_6 false)
+  /\ (= review_live_7 false)
+  /\ (= review_live_8 false)
+  /\ (= review_live_9 false)
+  /\ (= review_live_10 false)
+  /\ (= review_live_11 false)
+  /\ (= review_live_12 false)
+  /\ (= review_live_13 false)
+  /\ (= review_live_14 false)
+  /\ (= review_live_15 false)
+  /\ (= review_live_16 false)
+  /\ (= review_live_17 false)
+  /\ (= review_live_18 false)
+  /\ (= review_live_19 false)
+  /\ (= review_live_20 false)
+  /\ (= review_live_21 false)
+  /\ (= review_live_22 false)
+  /\ (= check_0 (mkCheck "noise_00" "c28" "audit" "erin" false))
+  /\ (= check_1 (mkCheck "noise_01" "c29" "lint" "user_00" true))
+  /\ (= check_2 (mkCheck "noise_02" "c30" "audit" "erin" true))
+  /\ (= check_3 (mkCheck "noise_03" "c31" "lint" "user_00" false))
+  /\ (= check_4 (mkCheck "noise_04" "c32" "audit" "erin" true))
+  /\ (= check_5 (mkCheck "noise_05" "c33" "lint" "user_00" true))
+  /\ (= check_6 (mkCheck "noise_06" "c34" "audit" "erin" false))
+  /\ (= check_7 (mkCheck "noise_07" "c35" "lint" "user_00" true))
+  /\ (= check_8 (mkCheck "noise_08" "c36" "audit" "erin" true))
+  /\ (= check_9 (mkCheck "noise_09" "c37" "lint" "user_00" false))
+  /\ (= check_10 (mkCheck "_check_slot_0__" "" "" "" false))
+  /\ (= check_11 (mkCheck "_check_slot_1__" "" "" "" false))
+  /\ (= check_12 (mkCheck "_check_slot_2__" "" "" "" false))
+  /\ (= check_13 (mkCheck "_check_slot_3__" "" "" "" false))
+  /\ (= check_14 (mkCheck "_check_slot_4__" "" "" "" false))
+  /\ (= check_15 (mkCheck "_check_slot_5__" "" "" "" false))
+  /\ (= check_16 (mkCheck "_check_slot_6__" "" "" "" false))
+  /\ (= check_17 (mkCheck "_check_slot_7__" "" "" "" false))
+  /\ (= check_18 (mkCheck "_check_slot_8__" "" "" "" false))
+  /\ (= check_19 (mkCheck "_check_slot_9__" "" "" "" false))
+  /\ (= check_20 (mkCheck "_check_slot_10__" "" "" "" false))
+  /\ (= check_21 (mkCheck "_check_slot_11__" "" "" "" false))
+  /\ (= check_22 (mkCheck "_check_slot_12__" "" "" "" false))
+  /\ (= check_23 (mkCheck "_check_slot_13__" "" "" "" false))
+  /\ (= check_24 (mkCheck "_check_slot_14__" "" "" "" false))
+  /\ (= check_25 (mkCheck "_check_slot_15__" "" "" "" false))
+  /\ (= check_live_0 true)
+  /\ (= check_live_1 true)
+  /\ (= check_live_2 true)
+  /\ (= check_live_3 true)
+  /\ (= check_live_4 true)
+  /\ (= check_live_5 true)
+  /\ (= check_live_6 true)
+  /\ (= check_live_7 true)
+  /\ (= check_live_8 true)
+  /\ (= check_live_9 true)
+  /\ (= check_live_10 false)
+  /\ (= check_live_11 false)
+  /\ (= check_live_12 false)
+  /\ (= check_live_13 false)
+  /\ (= check_live_14 false)
+  /\ (= check_live_15 false)
+  /\ (= check_live_16 false)
+  /\ (= check_live_17 false)
+  /\ (= check_live_18 false)
+  /\ (= check_live_19 false)
+  /\ (= check_live_20 false)
+  /\ (= check_live_21 false)
+  /\ (= check_live_22 false)
+  /\ (= check_live_23 false)
+  /\ (= check_live_24 false)
+  /\ (= check_live_25 false)
+
+   --->
+
+  /\ (= actor "user_05")
+  /\ (= request (mkActionRequest "user_05" "pull_request.approve" "_pr_slot_0__" "_review_slot_0__" "" false))
+  /\ (= branch_0 (mkBranch "main" "c00"))
+  /\ (= branch_1 (mkBranch "feature_00" "c10"))
+  /\ (= branch_2 (mkBranch "feature_01" "c11"))
+  /\ (= branch_3 (mkBranch "feature_02" "c12"))
+  /\ (= branch_4 (mkBranch "feature_03" "c13"))
+  /\ (= branch_5 (mkBranch "feature_04" "c14"))
+  /\ (= branch_6 (mkBranch "feature_05" "c15"))
+  /\ (= branch_7 (mkBranch "feature_06" "c16"))
+  /\ (= branch_8 (mkBranch "feature_07" "c17"))
+  /\ (= branch_9 (mkBranch "feature_08" "c18"))
+  /\ (= branch_10 (mkBranch "feature_09" "c19"))
+  /\ (= branch_11 (mkBranch "feature_10" "c20"))
+  /\ (= branch_12 (mkBranch "feature_11" "c21"))
+  /\ (= branch_13 (mkBranch "feature_12" "c22"))
+  /\ (= branch_14 (mkBranch "feature_13" "c23"))
+  /\ (= branch_15 (mkBranch "feature_14" "c24"))
+  /\ (= branch_16 (mkBranch "feature_15" "c25"))
+  /\ (= pr_0 (mkPullRequest "_pr_slot_0__" "user_21" "feature_15" "main" "open" ""))
+  /\ (= pr_1 (mkPullRequest "_pr_slot_1__" "" "" "" "unused" ""))
+  /\ (= pr_2 (mkPullRequest "_pr_slot_2__" "" "" "" "unused" ""))
+  /\ (= pr_3 (mkPullRequest "_pr_slot_3__" "" "" "" "unused" ""))
+  /\ (= pr_4 (mkPullRequest "_pr_slot_4__" "" "" "" "unused" ""))
+  /\ (= pr_5 (mkPullRequest "_pr_slot_5__" "" "" "" "unused" ""))
+  /\ (= pr_6 (mkPullRequest "_pr_slot_6__" "" "" "" "unused" ""))
+  /\ (= pr_7 (mkPullRequest "_pr_slot_7__" "" "" "" "unused" ""))
+  /\ (= pr_8 (mkPullRequest "_pr_slot_8__" "" "" "" "unused" ""))
+  /\ (= pr_9 (mkPullRequest "_pr_slot_9__" "" "" "" "unused" ""))
+  /\ (= pr_10 (mkPullRequest "_pr_slot_10__" "" "" "" "unused" ""))
+  /\ (= pr_11 (mkPullRequest "_pr_slot_11__" "" "" "" "unused" ""))
+  /\ (= pr_12 (mkPullRequest "_pr_slot_12__" "" "" "" "unused" ""))
+  /\ (= pr_live_0 true)
+  /\ (= pr_live_1 false)
+  /\ (= pr_live_2 false)
+  /\ (= pr_live_3 false)
+  /\ (= pr_live_4 false)
+  /\ (= pr_live_5 false)
+  /\ (= pr_live_6 false)
+  /\ (= pr_live_7 false)
+  /\ (= pr_live_8 false)
+  /\ (= pr_live_9 false)
+  /\ (= pr_live_10 false)
+  /\ (= pr_live_11 false)
+  /\ (= pr_live_12 false)
+  /\ (= review_0 (mkReview "_review_slot_0__" "_pr_slot_0__" "user_05" "c25" true))
+  /\ (= review_1 (mkReview "_review_slot_1__" "" "" "" false))
+  /\ (= review_2 (mkReview "_review_slot_2__" "" "" "" false))
+  /\ (= review_3 (mkReview "_review_slot_3__" "" "" "" false))
+  /\ (= review_4 (mkReview "_review_slot_4__" "" "" "" false))
+  /\ (= review_5 (mkReview "_review_slot_5__" "" "" "" false))
+  /\ (= review_6 (mkReview "_review_slot_6__" "" "" "" false))
+  /\ (= review_7 (mkReview "_review_slot_7__" "" "" "" false))
+  /\ (= review_8 (mkReview "_review_slot_8__" "" "" "" false))
+  /\ (= review_9 (mkReview "_review_slot_9__" "" "" "" false))
+  /\ (= review_10 (mkReview "_review_slot_10__" "" "" "" false))
+  /\ (= review_11 (mkReview "_review_slot_11__" "" "" "" false))
+  /\ (= review_12 (mkReview "_review_slot_12__" "" "" "" false))
+  /\ (= review_13 (mkReview "_review_slot_13__" "" "" "" false))
+  /\ (= review_14 (mkReview "_review_slot_14__" "" "" "" false))
+  /\ (= review_15 (mkReview "_review_slot_15__" "" "" "" false))
+  /\ (= review_16 (mkReview "_review_slot_16__" "" "" "" false))
+  /\ (= review_17 (mkReview "_review_slot_17__" "" "" "" false))
+  /\ (= review_18 (mkReview "_review_slot_18__" "" "" "" false))
+  /\ (= review_19 (mkReview "_review_slot_19__" "" "" "" false))
+  /\ (= review_20 (mkReview "_review_slot_20__" "" "" "" false))
+  /\ (= review_21 (mkReview "_review_slot_21__" "" "" "" false))
+  /\ (= review_22 (mkReview "_review_slot_22__" "" "" "" false))
+  /\ (= review_live_0 true)
+  /\ (= review_live_1 false)
+  /\ (= review_live_2 false)
+  /\ (= review_live_3 false)
+  /\ (= review_live_4 false)
+  /\ (= review_live_5 false)
+  /\ (= review_live_6 false)
+  /\ (= review_live_7 false)
+  /\ (= review_live_8 false)
+  /\ (= review_live_9 false)
+  /\ (= review_live_10 false)
+  /\ (= review_live_11 false)
+  /\ (= review_live_12 false)
+  /\ (= review_live_13 false)
+  /\ (= review_live_14 false)
+  /\ (= review_live_15 false)
+  /\ (= review_live_16 false)
+  /\ (= review_live_17 false)
+  /\ (= review_live_18 false)
+  /\ (= review_live_19 false)
+  /\ (= review_live_20 false)
+  /\ (= review_live_21 false)
+  /\ (= review_live_22 false)
+  /\ (= check_0 (mkCheck "noise_00" "c28" "audit" "erin" false))
+  /\ (= check_1 (mkCheck "noise_01" "c29" "lint" "user_00" true))
+  /\ (= check_2 (mkCheck "noise_02" "c30" "audit" "erin" true))
+  /\ (= check_3 (mkCheck "noise_03" "c31" "lint" "user_00" false))
+  /\ (= check_4 (mkCheck "noise_04" "c32" "audit" "erin" true))
+  /\ (= check_5 (mkCheck "noise_05" "c33" "lint" "user_00" true))
+  /\ (= check_6 (mkCheck "noise_06" "c34" "audit" "erin" false))
+  /\ (= check_7 (mkCheck "noise_07" "c35" "lint" "user_00" true))
+  /\ (= check_8 (mkCheck "noise_08" "c36" "audit" "erin" true))
+  /\ (= check_9 (mkCheck "noise_09" "c37" "lint" "user_00" false))
+  /\ (= check_10 (mkCheck "_check_slot_0__" "" "" "" false))
+  /\ (= check_11 (mkCheck "_check_slot_1__" "" "" "" false))
+  /\ (= check_12 (mkCheck "_check_slot_2__" "" "" "" false))
+  /\ (= check_13 (mkCheck "_check_slot_3__" "" "" "" false))
+  /\ (= check_14 (mkCheck "_check_slot_4__" "" "" "" false))
+  /\ (= check_15 (mkCheck "_check_slot_5__" "" "" "" false))
+  /\ (= check_16 (mkCheck "_check_slot_6__" "" "" "" false))
+  /\ (= check_17 (mkCheck "_check_slot_7__" "" "" "" false))
+  /\ (= check_18 (mkCheck "_check_slot_8__" "" "" "" false))
+  /\ (= check_19 (mkCheck "_check_slot_9__" "" "" "" false))
+  /\ (= check_20 (mkCheck "_check_slot_10__" "" "" "" false))
+  /\ (= check_21 (mkCheck "_check_slot_11__" "" "" "" false))
+  /\ (= check_22 (mkCheck "_check_slot_12__" "" "" "" false))
+  /\ (= check_23 (mkCheck "_check_slot_13__" "" "" "" false))
+  /\ (= check_24 (mkCheck "_check_slot_14__" "" "" "" false))
+  /\ (= check_25 (mkCheck "_check_slot_15__" "" "" "" false))
+  /\ (= check_live_0 true)
+  /\ (= check_live_1 true)
+  /\ (= check_live_2 true)
+  /\ (= check_live_3 true)
+  /\ (= check_live_4 true)
+  /\ (= check_live_5 true)
+  /\ (= check_live_6 true)
+  /\ (= check_live_7 true)
+  /\ (= check_live_8 true)
+  /\ (= check_live_9 true)
+  /\ (= check_live_10 false)
+  /\ (= check_live_11 false)
+  /\ (= check_live_12 false)
+  /\ (= check_live_13 false)
+  /\ (= check_live_14 false)
+  /\ (= check_live_15 false)
+  /\ (= check_live_16 false)
+  /\ (= check_live_17 false)
+  /\ (= check_live_18 false)
+  /\ (= check_live_19 false)
+  /\ (= check_live_20 false)
+  /\ (= check_live_21 false)
+  /\ (= check_live_22 false)
+  /\ (= check_live_23 false)
+  /\ (= check_live_24 false)
+  /\ (= check_live_25 false)
+
+   --->
+
+  /\ (= actor "user_04")
+  /\ (= request (mkActionRequest "user_04" "pull_request.approve" "_pr_slot_0__" "_review_slot_1__" "" false))
+  /\ (= branch_0 (mkBranch "main" "c00"))
+  /\ (= branch_1 (mkBranch "feature_00" "c10"))
+  /\ (= branch_2 (mkBranch "feature_01" "c11"))
+  /\ (= branch_3 (mkBranch "feature_02" "c12"))
+  /\ (= branch_4 (mkBranch "feature_03" "c13"))
+  /\ (= branch_5 (mkBranch "feature_04" "c14"))
+  /\ (= branch_6 (mkBranch "feature_05" "c15"))
+  /\ (= branch_7 (mkBranch "feature_06" "c16"))
+  /\ (= branch_8 (mkBranch "feature_07" "c17"))
+  /\ (= branch_9 (mkBranch "feature_08" "c18"))
+  /\ (= branch_10 (mkBranch "feature_09" "c19"))
+  /\ (= branch_11 (mkBranch "feature_10" "c20"))
+  /\ (= branch_12 (mkBranch "feature_11" "c21"))
+  /\ (= branch_13 (mkBranch "feature_12" "c22"))
+  /\ (= branch_14 (mkBranch "feature_13" "c23"))
+  /\ (= branch_15 (mkBranch "feature_14" "c24"))
+  /\ (= branch_16 (mkBranch "feature_15" "c25"))
+  /\ (= pr_0 (mkPullRequest "_pr_slot_0__" "user_21" "feature_15" "main" "open" ""))
+  /\ (= pr_1 (mkPullRequest "_pr_slot_1__" "" "" "" "unused" ""))
+  /\ (= pr_2 (mkPullRequest "_pr_slot_2__" "" "" "" "unused" ""))
+  /\ (= pr_3 (mkPullRequest "_pr_slot_3__" "" "" "" "unused" ""))
+  /\ (= pr_4 (mkPullRequest "_pr_slot_4__" "" "" "" "unused" ""))
+  /\ (= pr_5 (mkPullRequest "_pr_slot_5__" "" "" "" "unused" ""))
+  /\ (= pr_6 (mkPullRequest "_pr_slot_6__" "" "" "" "unused" ""))
+  /\ (= pr_7 (mkPullRequest "_pr_slot_7__" "" "" "" "unused" ""))
+  /\ (= pr_8 (mkPullRequest "_pr_slot_8__" "" "" "" "unused" ""))
+  /\ (= pr_9 (mkPullRequest "_pr_slot_9__" "" "" "" "unused" ""))
+  /\ (= pr_10 (mkPullRequest "_pr_slot_10__" "" "" "" "unused" ""))
+  /\ (= pr_11 (mkPullRequest "_pr_slot_11__" "" "" "" "unused" ""))
+  /\ (= pr_12 (mkPullRequest "_pr_slot_12__" "" "" "" "unused" ""))
+  /\ (= pr_live_0 true)
+  /\ (= pr_live_1 false)
+  /\ (= pr_live_2 false)
+  /\ (= pr_live_3 false)
+  /\ (= pr_live_4 false)
+  /\ (= pr_live_5 false)
+  /\ (= pr_live_6 false)
+  /\ (= pr_live_7 false)
+  /\ (= pr_live_8 false)
+  /\ (= pr_live_9 false)
+  /\ (= pr_live_10 false)
+  /\ (= pr_live_11 false)
+  /\ (= pr_live_12 false)
+  /\ (= review_0 (mkReview "_review_slot_0__" "_pr_slot_0__" "user_05" "c25" true))
+  /\ (= review_1 (mkReview "_review_slot_1__" "_pr_slot_0__" "user_04" "c25" true))
+  /\ (= review_2 (mkReview "_review_slot_2__" "" "" "" false))
+  /\ (= review_3 (mkReview "_review_slot_3__" "" "" "" false))
+  /\ (= review_4 (mkReview "_review_slot_4__" "" "" "" false))
+  /\ (= review_5 (mkReview "_review_slot_5__" "" "" "" false))
+  /\ (= review_6 (mkReview "_review_slot_6__" "" "" "" false))
+  /\ (= review_7 (mkReview "_review_slot_7__" "" "" "" false))
+  /\ (= review_8 (mkReview "_review_slot_8__" "" "" "" false))
+  /\ (= review_9 (mkReview "_review_slot_9__" "" "" "" false))
+  /\ (= review_10 (mkReview "_review_slot_10__" "" "" "" false))
+  /\ (= review_11 (mkReview "_review_slot_11__" "" "" "" false))
+  /\ (= review_12 (mkReview "_review_slot_12__" "" "" "" false))
+  /\ (= review_13 (mkReview "_review_slot_13__" "" "" "" false))
+  /\ (= review_14 (mkReview "_review_slot_14__" "" "" "" false))
+  /\ (= review_15 (mkReview "_review_slot_15__" "" "" "" false))
+  /\ (= review_16 (mkReview "_review_slot_16__" "" "" "" false))
+  /\ (= review_17 (mkReview "_review_slot_17__" "" "" "" false))
+  /\ (= review_18 (mkReview "_review_slot_18__" "" "" "" false))
+  /\ (= review_19 (mkReview "_review_slot_19__" "" "" "" false))
+  /\ (= review_20 (mkReview "_review_slot_20__" "" "" "" false))
+  /\ (= review_21 (mkReview "_review_slot_21__" "" "" "" false))
+  /\ (= review_22 (mkReview "_review_slot_22__" "" "" "" false))
+  /\ (= review_live_0 true)
+  /\ (= review_live_1 true)
+  /\ (= review_live_2 false)
+  /\ (= review_live_3 false)
+  /\ (= review_live_4 false)
+  /\ (= review_live_5 false)
+  /\ (= review_live_6 false)
+  /\ (= review_live_7 false)
+  /\ (= review_live_8 false)
+  /\ (= review_live_9 false)
+  /\ (= review_live_10 false)
+  /\ (= review_live_11 false)
+  /\ (= review_live_12 false)
+  /\ (= review_live_13 false)
+  /\ (= review_live_14 false)
+  /\ (= review_live_15 false)
+  /\ (= review_live_16 false)
+  /\ (= review_live_17 false)
+  /\ (= review_live_18 false)
+  /\ (= review_live_19 false)
+  /\ (= review_live_20 false)
+  /\ (= review_live_21 false)
+  /\ (= review_live_22 false)
+  /\ (= check_0 (mkCheck "noise_00" "c28" "audit" "erin" false))
+  /\ (= check_1 (mkCheck "noise_01" "c29" "lint" "user_00" true))
+  /\ (= check_2 (mkCheck "noise_02" "c30" "audit" "erin" true))
+  /\ (= check_3 (mkCheck "noise_03" "c31" "lint" "user_00" false))
+  /\ (= check_4 (mkCheck "noise_04" "c32" "audit" "erin" true))
+  /\ (= check_5 (mkCheck "noise_05" "c33" "lint" "user_00" true))
+  /\ (= check_6 (mkCheck "noise_06" "c34" "audit" "erin" false))
+  /\ (= check_7 (mkCheck "noise_07" "c35" "lint" "user_00" true))
+  /\ (= check_8 (mkCheck "noise_08" "c36" "audit" "erin" true))
+  /\ (= check_9 (mkCheck "noise_09" "c37" "lint" "user_00" false))
+  /\ (= check_10 (mkCheck "_check_slot_0__" "" "" "" false))
+  /\ (= check_11 (mkCheck "_check_slot_1__" "" "" "" false))
+  /\ (= check_12 (mkCheck "_check_slot_2__" "" "" "" false))
+  /\ (= check_13 (mkCheck "_check_slot_3__" "" "" "" false))
+  /\ (= check_14 (mkCheck "_check_slot_4__" "" "" "" false))
+  /\ (= check_15 (mkCheck "_check_slot_5__" "" "" "" false))
+  /\ (= check_16 (mkCheck "_check_slot_6__" "" "" "" false))
+  /\ (= check_17 (mkCheck "_check_slot_7__" "" "" "" false))
+  /\ (= check_18 (mkCheck "_check_slot_8__" "" "" "" false))
+  /\ (= check_19 (mkCheck "_check_slot_9__" "" "" "" false))
+  /\ (= check_20 (mkCheck "_check_slot_10__" "" "" "" false))
+  /\ (= check_21 (mkCheck "_check_slot_11__" "" "" "" false))
+  /\ (= check_22 (mkCheck "_check_slot_12__" "" "" "" false))
+  /\ (= check_23 (mkCheck "_check_slot_13__" "" "" "" false))
+  /\ (= check_24 (mkCheck "_check_slot_14__" "" "" "" false))
+  /\ (= check_25 (mkCheck "_check_slot_15__" "" "" "" false))
+  /\ (= check_live_0 true)
+  /\ (= check_live_1 true)
+  /\ (= check_live_2 true)
+  /\ (= check_live_3 true)
+  /\ (= check_live_4 true)
+  /\ (= check_live_5 true)
+  /\ (= check_live_6 true)
+  /\ (= check_live_7 true)
+  /\ (= check_live_8 true)
+  /\ (= check_live_9 true)
+  /\ (= check_live_10 false)
+  /\ (= check_live_11 false)
+  /\ (= check_live_12 false)
+  /\ (= check_live_13 false)
+  /\ (= check_live_14 false)
+  /\ (= check_live_15 false)
+  /\ (= check_live_16 false)
+  /\ (= check_live_17 false)
+  /\ (= check_live_18 false)
+  /\ (= check_live_19 false)
+  /\ (= check_live_20 false)
+  /\ (= check_live_21 false)
+  /\ (= check_live_22 false)
+  /\ (= check_live_23 false)
+  /\ (= check_live_24 false)
+  /\ (= check_live_25 false)
+
+   --->
+
+  /\ (= actor "user_05")
+  /\ (= request (mkActionRequest "user_05" "commit_status.create" "c25" "security" "_check_slot_0__" true))
+  /\ (= branch_0 (mkBranch "main" "c00"))
+  /\ (= branch_1 (mkBranch "feature_00" "c10"))
+  /\ (= branch_2 (mkBranch "feature_01" "c11"))
+  /\ (= branch_3 (mkBranch "feature_02" "c12"))
+  /\ (= branch_4 (mkBranch "feature_03" "c13"))
+  /\ (= branch_5 (mkBranch "feature_04" "c14"))
+  /\ (= branch_6 (mkBranch "feature_05" "c15"))
+  /\ (= branch_7 (mkBranch "feature_06" "c16"))
+  /\ (= branch_8 (mkBranch "feature_07" "c17"))
+  /\ (= branch_9 (mkBranch "feature_08" "c18"))
+  /\ (= branch_10 (mkBranch "feature_09" "c19"))
+  /\ (= branch_11 (mkBranch "feature_10" "c20"))
+  /\ (= branch_12 (mkBranch "feature_11" "c21"))
+  /\ (= branch_13 (mkBranch "feature_12" "c22"))
+  /\ (= branch_14 (mkBranch "feature_13" "c23"))
+  /\ (= branch_15 (mkBranch "feature_14" "c24"))
+  /\ (= branch_16 (mkBranch "feature_15" "c25"))
+  /\ (= pr_0 (mkPullRequest "_pr_slot_0__" "user_21" "feature_15" "main" "open" ""))
+  /\ (= pr_1 (mkPullRequest "_pr_slot_1__" "" "" "" "unused" ""))
+  /\ (= pr_2 (mkPullRequest "_pr_slot_2__" "" "" "" "unused" ""))
+  /\ (= pr_3 (mkPullRequest "_pr_slot_3__" "" "" "" "unused" ""))
+  /\ (= pr_4 (mkPullRequest "_pr_slot_4__" "" "" "" "unused" ""))
+  /\ (= pr_5 (mkPullRequest "_pr_slot_5__" "" "" "" "unused" ""))
+  /\ (= pr_6 (mkPullRequest "_pr_slot_6__" "" "" "" "unused" ""))
+  /\ (= pr_7 (mkPullRequest "_pr_slot_7__" "" "" "" "unused" ""))
+  /\ (= pr_8 (mkPullRequest "_pr_slot_8__" "" "" "" "unused" ""))
+  /\ (= pr_9 (mkPullRequest "_pr_slot_9__" "" "" "" "unused" ""))
+  /\ (= pr_10 (mkPullRequest "_pr_slot_10__" "" "" "" "unused" ""))
+  /\ (= pr_11 (mkPullRequest "_pr_slot_11__" "" "" "" "unused" ""))
+  /\ (= pr_12 (mkPullRequest "_pr_slot_12__" "" "" "" "unused" ""))
+  /\ (= pr_live_0 true)
+  /\ (= pr_live_1 false)
+  /\ (= pr_live_2 false)
+  /\ (= pr_live_3 false)
+  /\ (= pr_live_4 false)
+  /\ (= pr_live_5 false)
+  /\ (= pr_live_6 false)
+  /\ (= pr_live_7 false)
+  /\ (= pr_live_8 false)
+  /\ (= pr_live_9 false)
+  /\ (= pr_live_10 false)
+  /\ (= pr_live_11 false)
+  /\ (= pr_live_12 false)
+  /\ (= review_0 (mkReview "_review_slot_0__" "_pr_slot_0__" "user_05" "c25" true))
+  /\ (= review_1 (mkReview "_review_slot_1__" "_pr_slot_0__" "user_04" "c25" true))
+  /\ (= review_2 (mkReview "_review_slot_2__" "" "" "" false))
+  /\ (= review_3 (mkReview "_review_slot_3__" "" "" "" false))
+  /\ (= review_4 (mkReview "_review_slot_4__" "" "" "" false))
+  /\ (= review_5 (mkReview "_review_slot_5__" "" "" "" false))
+  /\ (= review_6 (mkReview "_review_slot_6__" "" "" "" false))
+  /\ (= review_7 (mkReview "_review_slot_7__" "" "" "" false))
+  /\ (= review_8 (mkReview "_review_slot_8__" "" "" "" false))
+  /\ (= review_9 (mkReview "_review_slot_9__" "" "" "" false))
+  /\ (= review_10 (mkReview "_review_slot_10__" "" "" "" false))
+  /\ (= review_11 (mkReview "_review_slot_11__" "" "" "" false))
+  /\ (= review_12 (mkReview "_review_slot_12__" "" "" "" false))
+  /\ (= review_13 (mkReview "_review_slot_13__" "" "" "" false))
+  /\ (= review_14 (mkReview "_review_slot_14__" "" "" "" false))
+  /\ (= review_15 (mkReview "_review_slot_15__" "" "" "" false))
+  /\ (= review_16 (mkReview "_review_slot_16__" "" "" "" false))
+  /\ (= review_17 (mkReview "_review_slot_17__" "" "" "" false))
+  /\ (= review_18 (mkReview "_review_slot_18__" "" "" "" false))
+  /\ (= review_19 (mkReview "_review_slot_19__" "" "" "" false))
+  /\ (= review_20 (mkReview "_review_slot_20__" "" "" "" false))
+  /\ (= review_21 (mkReview "_review_slot_21__" "" "" "" false))
+  /\ (= review_22 (mkReview "_review_slot_22__" "" "" "" false))
+  /\ (= review_live_0 true)
+  /\ (= review_live_1 true)
+  /\ (= review_live_2 false)
+  /\ (= review_live_3 false)
+  /\ (= review_live_4 false)
+  /\ (= review_live_5 false)
+  /\ (= review_live_6 false)
+  /\ (= review_live_7 false)
+  /\ (= review_live_8 false)
+  /\ (= review_live_9 false)
+  /\ (= review_live_10 false)
+  /\ (= review_live_11 false)
+  /\ (= review_live_12 false)
+  /\ (= review_live_13 false)
+  /\ (= review_live_14 false)
+  /\ (= review_live_15 false)
+  /\ (= review_live_16 false)
+  /\ (= review_live_17 false)
+  /\ (= review_live_18 false)
+  /\ (= review_live_19 false)
+  /\ (= review_live_20 false)
+  /\ (= review_live_21 false)
+  /\ (= review_live_22 false)
+  /\ (= check_0 (mkCheck "noise_00" "c28" "audit" "erin" false))
+  /\ (= check_1 (mkCheck "noise_01" "c29" "lint" "user_00" true))
+  /\ (= check_2 (mkCheck "noise_02" "c30" "audit" "erin" true))
+  /\ (= check_3 (mkCheck "noise_03" "c31" "lint" "user_00" false))
+  /\ (= check_4 (mkCheck "noise_04" "c32" "audit" "erin" true))
+  /\ (= check_5 (mkCheck "noise_05" "c33" "lint" "user_00" true))
+  /\ (= check_6 (mkCheck "noise_06" "c34" "audit" "erin" false))
+  /\ (= check_7 (mkCheck "noise_07" "c35" "lint" "user_00" true))
+  /\ (= check_8 (mkCheck "noise_08" "c36" "audit" "erin" true))
+  /\ (= check_9 (mkCheck "noise_09" "c37" "lint" "user_00" false))
+  /\ (= check_10 (mkCheck "_check_slot_0__" "c25" "security" "user_05" true))
+  /\ (= check_11 (mkCheck "_check_slot_1__" "" "" "" false))
+  /\ (= check_12 (mkCheck "_check_slot_2__" "" "" "" false))
+  /\ (= check_13 (mkCheck "_check_slot_3__" "" "" "" false))
+  /\ (= check_14 (mkCheck "_check_slot_4__" "" "" "" false))
+  /\ (= check_15 (mkCheck "_check_slot_5__" "" "" "" false))
+  /\ (= check_16 (mkCheck "_check_slot_6__" "" "" "" false))
+  /\ (= check_17 (mkCheck "_check_slot_7__" "" "" "" false))
+  /\ (= check_18 (mkCheck "_check_slot_8__" "" "" "" false))
+  /\ (= check_19 (mkCheck "_check_slot_9__" "" "" "" false))
+  /\ (= check_20 (mkCheck "_check_slot_10__" "" "" "" false))
+  /\ (= check_21 (mkCheck "_check_slot_11__" "" "" "" false))
+  /\ (= check_22 (mkCheck "_check_slot_12__" "" "" "" false))
+  /\ (= check_23 (mkCheck "_check_slot_13__" "" "" "" false))
+  /\ (= check_24 (mkCheck "_check_slot_14__" "" "" "" false))
+  /\ (= check_25 (mkCheck "_check_slot_15__" "" "" "" false))
+  /\ (= check_live_0 true)
+  /\ (= check_live_1 true)
+  /\ (= check_live_2 true)
+  /\ (= check_live_3 true)
+  /\ (= check_live_4 true)
+  /\ (= check_live_5 true)
+  /\ (= check_live_6 true)
+  /\ (= check_live_7 true)
+  /\ (= check_live_8 true)
+  /\ (= check_live_9 true)
+  /\ (= check_live_10 true)
+  /\ (= check_live_11 false)
+  /\ (= check_live_12 false)
+  /\ (= check_live_13 false)
+  /\ (= check_live_14 false)
+  /\ (= check_live_15 false)
+  /\ (= check_live_16 false)
+  /\ (= check_live_17 false)
+  /\ (= check_live_18 false)
+  /\ (= check_live_19 false)
+  /\ (= check_live_20 false)
+  /\ (= check_live_21 false)
+  /\ (= check_live_22 false)
+  /\ (= check_live_23 false)
+  /\ (= check_live_24 false)
+  /\ (= check_live_25 false)
+
+   --->
+
+  /\ (= actor "user_05")
+  /\ (= request (mkActionRequest "user_05" "commit_status.create" "c25" "ci" "_check_slot_1__" true))
+  /\ (= branch_0 (mkBranch "main" "c00"))
+  /\ (= branch_1 (mkBranch "feature_00" "c10"))
+  /\ (= branch_2 (mkBranch "feature_01" "c11"))
+  /\ (= branch_3 (mkBranch "feature_02" "c12"))
+  /\ (= branch_4 (mkBranch "feature_03" "c13"))
+  /\ (= branch_5 (mkBranch "feature_04" "c14"))
+  /\ (= branch_6 (mkBranch "feature_05" "c15"))
+  /\ (= branch_7 (mkBranch "feature_06" "c16"))
+  /\ (= branch_8 (mkBranch "feature_07" "c17"))
+  /\ (= branch_9 (mkBranch "feature_08" "c18"))
+  /\ (= branch_10 (mkBranch "feature_09" "c19"))
+  /\ (= branch_11 (mkBranch "feature_10" "c20"))
+  /\ (= branch_12 (mkBranch "feature_11" "c21"))
+  /\ (= branch_13 (mkBranch "feature_12" "c22"))
+  /\ (= branch_14 (mkBranch "feature_13" "c23"))
+  /\ (= branch_15 (mkBranch "feature_14" "c24"))
+  /\ (= branch_16 (mkBranch "feature_15" "c25"))
+  /\ (= pr_0 (mkPullRequest "_pr_slot_0__" "user_21" "feature_15" "main" "open" ""))
+  /\ (= pr_1 (mkPullRequest "_pr_slot_1__" "" "" "" "unused" ""))
+  /\ (= pr_2 (mkPullRequest "_pr_slot_2__" "" "" "" "unused" ""))
+  /\ (= pr_3 (mkPullRequest "_pr_slot_3__" "" "" "" "unused" ""))
+  /\ (= pr_4 (mkPullRequest "_pr_slot_4__" "" "" "" "unused" ""))
+  /\ (= pr_5 (mkPullRequest "_pr_slot_5__" "" "" "" "unused" ""))
+  /\ (= pr_6 (mkPullRequest "_pr_slot_6__" "" "" "" "unused" ""))
+  /\ (= pr_7 (mkPullRequest "_pr_slot_7__" "" "" "" "unused" ""))
+  /\ (= pr_8 (mkPullRequest "_pr_slot_8__" "" "" "" "unused" ""))
+  /\ (= pr_9 (mkPullRequest "_pr_slot_9__" "" "" "" "unused" ""))
+  /\ (= pr_10 (mkPullRequest "_pr_slot_10__" "" "" "" "unused" ""))
+  /\ (= pr_11 (mkPullRequest "_pr_slot_11__" "" "" "" "unused" ""))
+  /\ (= pr_12 (mkPullRequest "_pr_slot_12__" "" "" "" "unused" ""))
+  /\ (= pr_live_0 true)
+  /\ (= pr_live_1 false)
+  /\ (= pr_live_2 false)
+  /\ (= pr_live_3 false)
+  /\ (= pr_live_4 false)
+  /\ (= pr_live_5 false)
+  /\ (= pr_live_6 false)
+  /\ (= pr_live_7 false)
+  /\ (= pr_live_8 false)
+  /\ (= pr_live_9 false)
+  /\ (= pr_live_10 false)
+  /\ (= pr_live_11 false)
+  /\ (= pr_live_12 false)
+  /\ (= review_0 (mkReview "_review_slot_0__" "_pr_slot_0__" "user_05" "c25" true))
+  /\ (= review_1 (mkReview "_review_slot_1__" "_pr_slot_0__" "user_04" "c25" true))
+  /\ (= review_2 (mkReview "_review_slot_2__" "" "" "" false))
+  /\ (= review_3 (mkReview "_review_slot_3__" "" "" "" false))
+  /\ (= review_4 (mkReview "_review_slot_4__" "" "" "" false))
+  /\ (= review_5 (mkReview "_review_slot_5__" "" "" "" false))
+  /\ (= review_6 (mkReview "_review_slot_6__" "" "" "" false))
+  /\ (= review_7 (mkReview "_review_slot_7__" "" "" "" false))
+  /\ (= review_8 (mkReview "_review_slot_8__" "" "" "" false))
+  /\ (= review_9 (mkReview "_review_slot_9__" "" "" "" false))
+  /\ (= review_10 (mkReview "_review_slot_10__" "" "" "" false))
+  /\ (= review_11 (mkReview "_review_slot_11__" "" "" "" false))
+  /\ (= review_12 (mkReview "_review_slot_12__" "" "" "" false))
+  /\ (= review_13 (mkReview "_review_slot_13__" "" "" "" false))
+  /\ (= review_14 (mkReview "_review_slot_14__" "" "" "" false))
+  /\ (= review_15 (mkReview "_review_slot_15__" "" "" "" false))
+  /\ (= review_16 (mkReview "_review_slot_16__" "" "" "" false))
+  /\ (= review_17 (mkReview "_review_slot_17__" "" "" "" false))
+  /\ (= review_18 (mkReview "_review_slot_18__" "" "" "" false))
+  /\ (= review_19 (mkReview "_review_slot_19__" "" "" "" false))
+  /\ (= review_20 (mkReview "_review_slot_20__" "" "" "" false))
+  /\ (= review_21 (mkReview "_review_slot_21__" "" "" "" false))
+  /\ (= review_22 (mkReview "_review_slot_22__" "" "" "" false))
+  /\ (= review_live_0 true)
+  /\ (= review_live_1 true)
+  /\ (= review_live_2 false)
+  /\ (= review_live_3 false)
+  /\ (= review_live_4 false)
+  /\ (= review_live_5 false)
+  /\ (= review_live_6 false)
+  /\ (= review_live_7 false)
+  /\ (= review_live_8 false)
+  /\ (= review_live_9 false)
+  /\ (= review_live_10 false)
+  /\ (= review_live_11 false)
+  /\ (= review_live_12 false)
+  /\ (= review_live_13 false)
+  /\ (= review_live_14 false)
+  /\ (= review_live_15 false)
+  /\ (= review_live_16 false)
+  /\ (= review_live_17 false)
+  /\ (= review_live_18 false)
+  /\ (= review_live_19 false)
+  /\ (= review_live_20 false)
+  /\ (= review_live_21 false)
+  /\ (= review_live_22 false)
+  /\ (= check_0 (mkCheck "noise_00" "c28" "audit" "erin" false))
+  /\ (= check_1 (mkCheck "noise_01" "c29" "lint" "user_00" true))
+  /\ (= check_2 (mkCheck "noise_02" "c30" "audit" "erin" true))
+  /\ (= check_3 (mkCheck "noise_03" "c31" "lint" "user_00" false))
+  /\ (= check_4 (mkCheck "noise_04" "c32" "audit" "erin" true))
+  /\ (= check_5 (mkCheck "noise_05" "c33" "lint" "user_00" true))
+  /\ (= check_6 (mkCheck "noise_06" "c34" "audit" "erin" false))
+  /\ (= check_7 (mkCheck "noise_07" "c35" "lint" "user_00" true))
+  /\ (= check_8 (mkCheck "noise_08" "c36" "audit" "erin" true))
+  /\ (= check_9 (mkCheck "noise_09" "c37" "lint" "user_00" false))
+  /\ (= check_10 (mkCheck "_check_slot_0__" "c25" "security" "user_05" true))
+  /\ (= check_11 (mkCheck "_check_slot_1__" "c25" "ci" "user_05" true))
+  /\ (= check_12 (mkCheck "_check_slot_2__" "" "" "" false))
+  /\ (= check_13 (mkCheck "_check_slot_3__" "" "" "" false))
+  /\ (= check_14 (mkCheck "_check_slot_4__" "" "" "" false))
+  /\ (= check_15 (mkCheck "_check_slot_5__" "" "" "" false))
+  /\ (= check_16 (mkCheck "_check_slot_6__" "" "" "" false))
+  /\ (= check_17 (mkCheck "_check_slot_7__" "" "" "" false))
+  /\ (= check_18 (mkCheck "_check_slot_8__" "" "" "" false))
+  /\ (= check_19 (mkCheck "_check_slot_9__" "" "" "" false))
+  /\ (= check_20 (mkCheck "_check_slot_10__" "" "" "" false))
+  /\ (= check_21 (mkCheck "_check_slot_11__" "" "" "" false))
+  /\ (= check_22 (mkCheck "_check_slot_12__" "" "" "" false))
+  /\ (= check_23 (mkCheck "_check_slot_13__" "" "" "" false))
+  /\ (= check_24 (mkCheck "_check_slot_14__" "" "" "" false))
+  /\ (= check_25 (mkCheck "_check_slot_15__" "" "" "" false))
+  /\ (= check_live_0 true)
+  /\ (= check_live_1 true)
+  /\ (= check_live_2 true)
+  /\ (= check_live_3 true)
+  /\ (= check_live_4 true)
+  /\ (= check_live_5 true)
+  /\ (= check_live_6 true)
+  /\ (= check_live_7 true)
+  /\ (= check_live_8 true)
+  /\ (= check_live_9 true)
+  /\ (= check_live_10 true)
+  /\ (= check_live_11 true)
+  /\ (= check_live_12 false)
+  /\ (= check_live_13 false)
+  /\ (= check_live_14 false)
+  /\ (= check_live_15 false)
+  /\ (= check_live_16 false)
+  /\ (= check_live_17 false)
+  /\ (= check_live_18 false)
+  /\ (= check_live_19 false)
+  /\ (= check_live_20 false)
+  /\ (= check_live_21 false)
+  /\ (= check_live_22 false)
+  /\ (= check_live_23 false)
+  /\ (= check_live_24 false)
+  /\ (= check_live_25 false)
+
+   --->
+
+[1;91m  /\ (= actor "user_05")[0m
+[1;91m  /\ (= request (mkActionRequest "user_05" "pull_request.merge" "_pr_slot_0__" "" "" false))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c25"))[0m
+[1;91m  /\ (= branch_1 (mkBranch "feature_00" "c10"))[0m
+[1;91m  /\ (= branch_2 (mkBranch "feature_01" "c11"))[0m
+[1;91m  /\ (= branch_3 (mkBranch "feature_02" "c12"))[0m
+[1;91m  /\ (= branch_4 (mkBranch "feature_03" "c13"))[0m
+[1;91m  /\ (= branch_5 (mkBranch "feature_04" "c14"))[0m
+[1;91m  /\ (= branch_6 (mkBranch "feature_05" "c15"))[0m
+[1;91m  /\ (= branch_7 (mkBranch "feature_06" "c16"))[0m
+[1;91m  /\ (= branch_8 (mkBranch "feature_07" "c17"))[0m
+[1;91m  /\ (= branch_9 (mkBranch "feature_08" "c18"))[0m
+[1;91m  /\ (= branch_10 (mkBranch "feature_09" "c19"))[0m
+[1;91m  /\ (= branch_11 (mkBranch "feature_10" "c20"))[0m
+[1;91m  /\ (= branch_12 (mkBranch "feature_11" "c21"))[0m
+[1;91m  /\ (= branch_13 (mkBranch "feature_12" "c22"))[0m
+[1;91m  /\ (= branch_14 (mkBranch "feature_13" "c23"))[0m
+[1;91m  /\ (= branch_15 (mkBranch "feature_14" "c24"))[0m
+[1;91m  /\ (= branch_16 (mkBranch "feature_15" "c25"))[0m
+[1;91m  /\ (= pr_0 (mkPullRequest "_pr_slot_0__" "user_21" "feature_15" "main" "merged" "c25"))[0m
+[1;91m  /\ (= pr_1 (mkPullRequest "_pr_slot_1__" "" "" "" "unused" ""))[0m
+[1;91m  /\ (= pr_2 (mkPullRequest "_pr_slot_2__" "" "" "" "unused" ""))[0m
+[1;91m  /\ (= pr_3 (mkPullRequest "_pr_slot_3__" "" "" "" "unused" ""))[0m
+[1;91m  /\ (= pr_4 (mkPullRequest "_pr_slot_4__" "" "" "" "unused" ""))[0m
+[1;91m  /\ (= pr_5 (mkPullRequest "_pr_slot_5__" "" "" "" "unused" ""))[0m
+[1;91m  /\ (= pr_6 (mkPullRequest "_pr_slot_6__" "" "" "" "unused" ""))[0m
+[1;91m  /\ (= pr_7 (mkPullRequest "_pr_slot_7__" "" "" "" "unused" ""))[0m
+[1;91m  /\ (= pr_8 (mkPullRequest "_pr_slot_8__" "" "" "" "unused" ""))[0m
+[1;91m  /\ (= pr_9 (mkPullRequest "_pr_slot_9__" "" "" "" "unused" ""))[0m
+[1;91m  /\ (= pr_10 (mkPullRequest "_pr_slot_10__" "" "" "" "unused" ""))[0m
+[1;91m  /\ (= pr_11 (mkPullRequest "_pr_slot_11__" "" "" "" "unused" ""))[0m
+[1;91m  /\ (= pr_12 (mkPullRequest "_pr_slot_12__" "" "" "" "unused" ""))[0m
+[1;91m  /\ (= pr_live_0 true)[0m
+[1;91m  /\ (= pr_live_1 false)[0m
+[1;91m  /\ (= pr_live_2 false)[0m
+[1;91m  /\ (= pr_live_3 false)[0m
+[1;91m  /\ (= pr_live_4 false)[0m
+[1;91m  /\ (= pr_live_5 false)[0m
+[1;91m  /\ (= pr_live_6 false)[0m
+[1;91m  /\ (= pr_live_7 false)[0m
+[1;91m  /\ (= pr_live_8 false)[0m
+[1;91m  /\ (= pr_live_9 false)[0m
+[1;91m  /\ (= pr_live_10 false)[0m
+[1;91m  /\ (= pr_live_11 false)[0m
+[1;91m  /\ (= pr_live_12 false)[0m
+[1;91m  /\ (= review_0 (mkReview "_review_slot_0__" "_pr_slot_0__" "user_05" "c25" true))[0m
+[1;91m  /\ (= review_1 (mkReview "_review_slot_1__" "_pr_slot_0__" "user_04" "c25" true))[0m
+[1;91m  /\ (= review_2 (mkReview "_review_slot_2__" "" "" "" false))[0m
+[1;91m  /\ (= review_3 (mkReview "_review_slot_3__" "" "" "" false))[0m
+[1;91m  /\ (= review_4 (mkReview "_review_slot_4__" "" "" "" false))[0m
+[1;91m  /\ (= review_5 (mkReview "_review_slot_5__" "" "" "" false))[0m
+[1;91m  /\ (= review_6 (mkReview "_review_slot_6__" "" "" "" false))[0m
+[1;91m  /\ (= review_7 (mkReview "_review_slot_7__" "" "" "" false))[0m
+[1;91m  /\ (= review_8 (mkReview "_review_slot_8__" "" "" "" false))[0m
+[1;91m  /\ (= review_9 (mkReview "_review_slot_9__" "" "" "" false))[0m
+[1;91m  /\ (= review_10 (mkReview "_review_slot_10__" "" "" "" false))[0m
+[1;91m  /\ (= review_11 (mkReview "_review_slot_11__" "" "" "" false))[0m
+[1;91m  /\ (= review_12 (mkReview "_review_slot_12__" "" "" "" false))[0m
+[1;91m  /\ (= review_13 (mkReview "_review_slot_13__" "" "" "" false))[0m
+[1;91m  /\ (= review_14 (mkReview "_review_slot_14__" "" "" "" false))[0m
+[1;91m  /\ (= review_15 (mkReview "_review_slot_15__" "" "" "" false))[0m
+[1;91m  /\ (= review_16 (mkReview "_review_slot_16__" "" "" "" false))[0m
+[1;91m  /\ (= review_17 (mkReview "_review_slot_17__" "" "" "" false))[0m
+[1;91m  /\ (= review_18 (mkReview "_review_slot_18__" "" "" "" false))[0m
+[1;91m  /\ (= review_19 (mkReview "_review_slot_19__" "" "" "" false))[0m
+[1;91m  /\ (= review_20 (mkReview "_review_slot_20__" "" "" "" false))[0m
+[1;91m  /\ (= review_21 (mkReview "_review_slot_21__" "" "" "" false))[0m
+[1;91m  /\ (= review_22 (mkReview "_review_slot_22__" "" "" "" false))[0m
+[1;91m  /\ (= review_live_0 true)[0m
+[1;91m  /\ (= review_live_1 true)[0m
+[1;91m  /\ (= review_live_2 false)[0m
+[1;91m  /\ (= review_live_3 false)[0m
+[1;91m  /\ (= review_live_4 false)[0m
+[1;91m  /\ (= review_live_5 false)[0m
+[1;91m  /\ (= review_live_6 false)[0m
+[1;91m  /\ (= review_live_7 false)[0m
+[1;91m  /\ (= review_live_8 false)[0m
+[1;91m  /\ (= review_live_9 false)[0m
+[1;91m  /\ (= review_live_10 false)[0m
+[1;91m  /\ (= review_live_11 false)[0m
+[1;91m  /\ (= review_live_12 false)[0m
+[1;91m  /\ (= review_live_13 false)[0m
+[1;91m  /\ (= review_live_14 false)[0m
+[1;91m  /\ (= review_live_15 false)[0m
+[1;91m  /\ (= review_live_16 false)[0m
+[1;91m  /\ (= review_live_17 false)[0m
+[1;91m  /\ (= review_live_18 false)[0m
+[1;91m  /\ (= review_live_19 false)[0m
+[1;91m  /\ (= review_live_20 false)[0m
+[1;91m  /\ (= review_live_21 false)[0m
+[1;91m  /\ (= review_live_22 false)[0m
+[1;91m  /\ (= check_0 (mkCheck "noise_00" "c28" "audit" "erin" false))[0m
+[1;91m  /\ (= check_1 (mkCheck "noise_01" "c29" "lint" "user_00" true))[0m
+[1;91m  /\ (= check_2 (mkCheck "noise_02" "c30" "audit" "erin" true))[0m
+[1;91m  /\ (= check_3 (mkCheck "noise_03" "c31" "lint" "user_00" false))[0m
+[1;91m  /\ (= check_4 (mkCheck "noise_04" "c32" "audit" "erin" true))[0m
+[1;91m  /\ (= check_5 (mkCheck "noise_05" "c33" "lint" "user_00" true))[0m
+[1;91m  /\ (= check_6 (mkCheck "noise_06" "c34" "audit" "erin" false))[0m
+[1;91m  /\ (= check_7 (mkCheck "noise_07" "c35" "lint" "user_00" true))[0m
+[1;91m  /\ (= check_8 (mkCheck "noise_08" "c36" "audit" "erin" true))[0m
+[1;91m  /\ (= check_9 (mkCheck "noise_09" "c37" "lint" "user_00" false))[0m
+[1;91m  /\ (= check_10 (mkCheck "_check_slot_0__" "c25" "security" "user_05" true))[0m
+[1;91m  /\ (= check_11 (mkCheck "_check_slot_1__" "c25" "ci" "user_05" true))[0m
+[1;91m  /\ (= check_12 (mkCheck "_check_slot_2__" "" "" "" false))[0m
+[1;91m  /\ (= check_13 (mkCheck "_check_slot_3__" "" "" "" false))[0m
+[1;91m  /\ (= check_14 (mkCheck "_check_slot_4__" "" "" "" false))[0m
+[1;91m  /\ (= check_15 (mkCheck "_check_slot_5__" "" "" "" false))[0m
+[1;91m  /\ (= check_16 (mkCheck "_check_slot_6__" "" "" "" false))[0m
+[1;91m  /\ (= check_17 (mkCheck "_check_slot_7__" "" "" "" false))[0m
+[1;91m  /\ (= check_18 (mkCheck "_check_slot_8__" "" "" "" false))[0m
+[1;91m  /\ (= check_19 (mkCheck "_check_slot_9__" "" "" "" false))[0m
+[1;91m  /\ (= check_20 (mkCheck "_check_slot_10__" "" "" "" false))[0m
+[1;91m  /\ (= check_21 (mkCheck "_check_slot_11__" "" "" "" false))[0m
+[1;91m  /\ (= check_22 (mkCheck "_check_slot_12__" "" "" "" false))[0m
+[1;91m  /\ (= check_23 (mkCheck "_check_slot_13__" "" "" "" false))[0m
+[1;91m  /\ (= check_24 (mkCheck "_check_slot_14__" "" "" "" false))[0m
+[1;91m  /\ (= check_25 (mkCheck "_check_slot_15__" "" "" "" false))[0m
+[1;91m  /\ (= check_live_0 true)[0m
+[1;91m  /\ (= check_live_1 true)[0m
+[1;91m  /\ (= check_live_2 true)[0m
+[1;91m  /\ (= check_live_3 true)[0m
+[1;91m  /\ (= check_live_4 true)[0m
+[1;91m  /\ (= check_live_5 true)[0m
+[1;91m  /\ (= check_live_6 true)[0m
+[1;91m  /\ (= check_live_7 true)[0m
+[1;91m  /\ (= check_live_8 true)[0m
+[1;91m  /\ (= check_live_9 true)[0m
+[1;91m  /\ (= check_live_10 true)[0m
+[1;91m  /\ (= check_live_11 true)[0m
+[1;91m  /\ (= check_live_12 false)[0m
+[1;91m  /\ (= check_live_13 false)[0m
+[1;91m  /\ (= check_live_14 false)[0m
+[1;91m  /\ (= check_live_15 false)[0m
+[1;91m  /\ (= check_live_16 false)[0m
+[1;91m  /\ (= check_live_17 false)[0m
+[1;91m  /\ (= check_live_18 false)[0m
+[1;91m  /\ (= check_live_19 false)[0m
+[1;91m  /\ (= check_live_20 false)[0m
+[1;91m  /\ (= check_live_21 false)[0m
+[1;91m  /\ (= check_live_22 false)[0m
+[1;91m  /\ (= check_live_23 false)[0m
+[1;91m  /\ (= check_live_24 false)[0m
+[1;91m  /\ (= check_live_25 false)[0m
+
+[SOLVE] Solving time: 157.7010 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+============================================================
+RUNNING: 15_micro_fresh_reviews.sh
+============================================================
+
+=== 15_micro_fresh_reviews | fresh_review_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/15_micro_fresh_reviews.json --property fresh_review_on_merge --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live\,reviews\,review_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[STRUCTURAL] Expanded 8 transition cases into 12 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/12
+[STRUCTURAL] Case 1/12 proved
+[STRUCTURAL] Checking case 2/12
+[STRUCTURAL] Case 2/12 proved
+[STRUCTURAL] Checking case 3/12
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3/12 proved
+[STRUCTURAL] Checking case 4/12
+[STRUCTURAL] Case 4, guard 1/1
+[STRUCTURAL] Case 4/12 proved
+[STRUCTURAL] Checking case 5/12
+[STRUCTURAL] Case 5/12 proved
+[STRUCTURAL] Checking case 6/12
+[STRUCTURAL] Case 6, guard 1/1
+[STRUCTURAL] Case 6, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 6, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 6/12 proved
+[STRUCTURAL] Checking case 7/12
+[STRUCTURAL] Case 7, guard 1/1
+[STRUCTURAL] Case 7, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 7, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 7/12 proved
+[STRUCTURAL] Checking case 8/12
+[STRUCTURAL] Case 8/12 proved
+[STRUCTURAL] Checking case 9/12
+[STRUCTURAL] Case 9/12 proved
+[STRUCTURAL] Checking case 10/12
+[STRUCTURAL] Case 10/12 proved
+[STRUCTURAL] Checking case 11/12
+[STRUCTURAL] Case 11/12 proved
+[STRUCTURAL] Checking case 12/12
+[STRUCTURAL] Case 12/12 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 42 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.1420 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 15_micro_fresh_reviews | protected_branch_integrity ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/15_micro_fresh_reviews.json --property protected_branch_integrity --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 12 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/12
+[STRUCTURAL] Case 1, guard 1/1
+[STRUCTURAL] Case 1, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 1/12 proved
+[STRUCTURAL] Checking case 2/12
+[STRUCTURAL] Case 2, guard 1/1
+[STRUCTURAL] Case 2, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 2/12 proved
+[STRUCTURAL] Checking case 3/12
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 3, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 3/12 proved
+[STRUCTURAL] Checking case 4/12
+[STRUCTURAL] Case 4, guard 1/1
+[STRUCTURAL] Case 4, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 4, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 4/12 proved
+[STRUCTURAL] Checking case 5/12
+[STRUCTURAL] Case 5/12 proved
+[STRUCTURAL] Checking case 6/12
+[STRUCTURAL] Case 6, guard 1/1
+[STRUCTURAL] Case 6, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 6/12 proved
+[STRUCTURAL] Checking case 7/12
+[STRUCTURAL] Case 7, guard 1/1
+[STRUCTURAL] Case 7, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 7/12 proved
+[STRUCTURAL] Checking case 8/12
+[STRUCTURAL] Case 8/12 proved
+[STRUCTURAL] Checking case 9/12
+[STRUCTURAL] Case 9/12 proved
+[STRUCTURAL] Checking case 10/12
+[STRUCTURAL] Case 10/12 proved
+[STRUCTURAL] Checking case 11/12
+[STRUCTURAL] Case 11/12 proved
+[STRUCTURAL] Checking case 12/12
+[STRUCTURAL] Case 12/12 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 41 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.1157 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 15_micro_fresh_reviews | valid_message_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/15_micro_fresh_reviews.json --property valid_message_on_merge --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,prs\,pr_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 12 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/12
+[STRUCTURAL] Case 1/12 proved
+[STRUCTURAL] Checking case 2/12
+[STRUCTURAL] Case 2/12 proved
+[STRUCTURAL] Checking case 3/12
+[STRUCTURAL] Case 3, guard 1/1
+[STRUCTURAL] Case 3/12 proved
+[STRUCTURAL] Checking case 4/12
+[STRUCTURAL] Case 4, guard 1/1
+[STRUCTURAL] Case 4/12 proved
+[STRUCTURAL] Checking case 5/12
+[STRUCTURAL] Case 5/12 proved
+[STRUCTURAL] Checking case 6/12
+[STRUCTURAL] Case 6, guard 1/1
+[STRUCTURAL] Case 6, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 6/12 proved
+[STRUCTURAL] Checking case 7/12
+[STRUCTURAL] Case 7, guard 1/1
+[STRUCTURAL] Case 7, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 7/12 proved
+[STRUCTURAL] Checking case 8/12
+[STRUCTURAL] Case 8/12 proved
+[STRUCTURAL] Checking case 9/12
+[STRUCTURAL] Case 9/12 proved
+[STRUCTURAL] Checking case 10/12
+[STRUCTURAL] Case 10/12 proved
+[STRUCTURAL] Checking case 11/12
+[STRUCTURAL] Case 11/12 proved
+[STRUCTURAL] Checking case 12/12
+[STRUCTURAL] Case 12/12 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 29 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0864 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 15_micro_fresh_reviews | trusted_ci_on_merge ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/15_micro_fresh_reviews.json --property trusted_ci_on_merge --depth 1 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --trusted-issuer ci-bot --ci-context ci --cex-vars actor\,request\,branches\,prs\,pr_live\,checks\,check_live
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=1
+[BMC-OPT] Property dependencies: 10 state variables
+[BMC-OPT] Final-edge alternatives: 3/8
+[BMC]   Checking initial state
+[BMC-REACH] Depth 0: 8/8 Boolean facts proved; 0.0012s
+[BMC-OPT] Depth 0: unsat; 0.0038s
+[BMC]   Checking state at depth 1
+[BMC-REACH] Depth 1: 5/8 Boolean facts proved; 0.0086s
+[BMC-FACTOR] Edge 0->1: 3 factored disjunctions
+[BMC-OPT] Depth 1: sat; 0.0393s
+[1;91m✘ Checked property violated at depth 1[0m
+[1mTrace[0m:
+
+  /\ (= actor "")
+  /\ (= request (mkActionRequest "" "" "" "" "" false))
+  /\ (= branch_0 (mkBranch "main" "c00"))
+  /\ (= branch_1 (mkBranch "feature" "c01"))
+  /\ (= pr_0 (mkPullRequest "pr_00" "bob" "feature" "main" "merged" "c01"))
+  /\ (= pr_1 (mkPullRequest "_pr_slot_0__" "" "" "" "unused" ""))
+  /\ (= pr_live_0 true)
+  /\ (= pr_live_1 false)
+  /\ (= check_0 (mkCheck "chk_00" "c01" "ci" "ci-bot" true))
+  /\ (= check_1 (mkCheck "chk_01" "c01" "security" "ci-bot" true))
+  /\ (= check_2 (mkCheck "_check_slot_0__" "" "" "" false))
+  /\ (= check_live_0 true)
+  /\ (= check_live_1 true)
+  /\ (= check_live_2 false)
+
+   --->
+
+[1;91m  /\ (= actor "dave")[0m
+[1;91m  /\ (= request (mkActionRequest "dave" "commit_status.create" "c01" "ci" "_check_slot_0__" true))[0m
+[1;91m  /\ (= branch_0 (mkBranch "main" "c00"))[0m
+[1;91m  /\ (= branch_1 (mkBranch "feature" "c01"))[0m
+[1;91m  /\ (= pr_0 (mkPullRequest "pr_00" "bob" "feature" "main" "merged" "c01"))[0m
+[1;91m  /\ (= pr_1 (mkPullRequest "_pr_slot_0__" "" "" "" "unused" ""))[0m
+[1;91m  /\ (= pr_live_0 true)[0m
+[1;91m  /\ (= pr_live_1 false)[0m
+[1;91m  /\ (= check_0 (mkCheck "chk_00" "c01" "ci" "ci-bot" true))[0m
+[1;91m  /\ (= check_1 (mkCheck "chk_01" "c01" "security" "ci-bot" true))[0m
+[1;91m  /\ (= check_2 (mkCheck "_check_slot_0__" "c01" "ci" "dave" true))[0m
+[1;91m  /\ (= check_live_0 true)[0m
+[1;91m  /\ (= check_live_1 true)[0m
+[1;91m  /\ (= check_live_2 true)[0m
+
+[SOLVE] Solving time: 0.0569 seconds
+
+SOLVER_RESULT=UNSAFE
+Exit status: 1
+
+=== 15_micro_fresh_reviews | trusted_branch_author ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/15_micro_fresh_reviews.json --property trusted_branch_author --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,branches\,teams\,extra_writers
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 12 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/12
+[STRUCTURAL] Case 1, guard 1/1
+[STRUCTURAL] Case 1, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 1/12 proved
+[STRUCTURAL] Checking case 2/12
+[STRUCTURAL] Case 2, guard 1/1
+[STRUCTURAL] Case 2, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 2/12 proved
+[STRUCTURAL] Checking case 3/12
+[STRUCTURAL] Case 3/12 proved
+[STRUCTURAL] Checking case 4/12
+[STRUCTURAL] Case 4/12 proved
+[STRUCTURAL] Checking case 5/12
+[STRUCTURAL] Case 5/12 proved
+[STRUCTURAL] Checking case 6/12
+[STRUCTURAL] Case 6, guard 1/1
+[STRUCTURAL] Case 6, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 6/12 proved
+[STRUCTURAL] Checking case 7/12
+[STRUCTURAL] Case 7, guard 1/1
+[STRUCTURAL] Case 7, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 7, guard 1/1, row 1/1: full local SMT query
+[STRUCTURAL] Case 7/12 proved
+[STRUCTURAL] Checking case 8/12
+[STRUCTURAL] Case 8/12 proved
+[STRUCTURAL] Checking case 9/12
+[STRUCTURAL] Case 9/12 proved
+[STRUCTURAL] Checking case 10/12
+[STRUCTURAL] Case 10/12 proved
+[STRUCTURAL] Checking case 11/12
+[STRUCTURAL] Case 11/12 proved
+[STRUCTURAL] Checking case 12/12
+[STRUCTURAL] Case 12/12 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 6 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0814 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 15_micro_fresh_reviews | no_new_writers ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/15_micro_fresh_reviews.json --property no_new_writers --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,extra_writers
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 12 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/12
+[STRUCTURAL] Case 1/12 proved
+[STRUCTURAL] Checking case 2/12
+[STRUCTURAL] Case 2/12 proved
+[STRUCTURAL] Checking case 3/12
+[STRUCTURAL] Case 3/12 proved
+[STRUCTURAL] Checking case 4/12
+[STRUCTURAL] Case 4/12 proved
+[STRUCTURAL] Checking case 5/12
+[STRUCTURAL] Case 5/12 proved
+[STRUCTURAL] Checking case 6/12
+[STRUCTURAL] Case 6/12 proved
+[STRUCTURAL] Checking case 7/12
+[STRUCTURAL] Case 7/12 proved
+[STRUCTURAL] Checking case 8/12
+[STRUCTURAL] Case 8/12 proved
+[STRUCTURAL] Checking case 9/12
+[STRUCTURAL] Case 9/12 proved
+[STRUCTURAL] Checking case 10/12
+[STRUCTURAL] Case 10/12 proved
+[STRUCTURAL] Checking case 11/12
+[STRUCTURAL] Case 11/12 proved
+[STRUCTURAL] Checking case 12/12
+[STRUCTURAL] Case 12, guard 1/1
+[STRUCTURAL] Case 12, guard 1/1, row 1/1: reduced SMT query
+[STRUCTURAL] Case 12/12 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 2 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0167 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0
+
+=== 15_micro_fresh_reviews | no_new_privileged_team_members ===
+COMMAND: /Data1/Private/gits/toy-github/dist-release/github_cli.dist/toy-github /Data1/Private/gits/toy-github/dist-release/configurations/15_micro_fresh_reviews.json --property no_new_privileged_team_members --depth 3 --base-k-step 1 --no-lemmas --incremental-bmc --split-induction --structural-induction --structural-timeout-ms 10000 --cex-vars actor\,request\,teams
+[1mVerifying using BMC and k-induction ...[0m
+[LEMMAS] Manual invariant candidates
+[LEMMAS] Retained 4 candidates; removed 0.
+[K-IND] first k=1, increment=1, maximum k=3
+[STRUCTURAL] Expanded 8 transition cases into 12 structural alternatives
+[STRUCTURAL V4] Initiation proved
+[STRUCTURAL] Checking case 1/12
+[STRUCTURAL] Case 1/12 proved
+[STRUCTURAL] Checking case 2/12
+[STRUCTURAL] Case 2/12 proved
+[STRUCTURAL] Checking case 3/12
+[STRUCTURAL] Case 3/12 proved
+[STRUCTURAL] Checking case 4/12
+[STRUCTURAL] Case 4/12 proved
+[STRUCTURAL] Checking case 5/12
+[STRUCTURAL] Case 5/12 proved
+[STRUCTURAL] Checking case 6/12
+[STRUCTURAL] Case 6/12 proved
+[STRUCTURAL] Checking case 7/12
+[STRUCTURAL] Case 7/12 proved
+[STRUCTURAL] Checking case 8/12
+[STRUCTURAL] Case 8/12 proved
+[STRUCTURAL] Checking case 9/12
+[STRUCTURAL] Case 9/12 proved
+[STRUCTURAL] Checking case 10/12
+[STRUCTURAL] Case 10/12 proved
+[STRUCTURAL] Checking case 11/12
+[STRUCTURAL] Case 11/12 proved
+[STRUCTURAL] Checking case 12/12
+[STRUCTURAL] Case 12/12 proved
+[STRUCTURAL] SAFE: initiation and 1-step preservation; 0 SMT queries
+[1;92m✔ SAFE: initial state and structural induction at k=1 are proved.[0m
+
+[SOLVE] Solving time: 0.0051 seconds
+
+SOLVER_RESULT=SAFE
+Exit status: 0

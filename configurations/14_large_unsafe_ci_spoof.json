@@ -1,0 +1,644 @@
+{
+  "schema_version": "toy-github-1",
+  "repository": "stress_unsafe",
+  "default_branch": "main",
+  "users": [
+    {
+      "id": "alice",
+      "active": true
+    },
+    {
+      "id": "bob",
+      "active": true
+    },
+    {
+      "id": "carol",
+      "active": true
+    },
+    {
+      "id": "dave",
+      "active": true
+    },
+    {
+      "id": "erin",
+      "active": true
+    },
+    {
+      "id": "ci-bot",
+      "active": true
+    },
+    {
+      "id": "user_00",
+      "active": true
+    },
+    {
+      "id": "user_01",
+      "active": true
+    },
+    {
+      "id": "user_02",
+      "active": true
+    },
+    {
+      "id": "user_03",
+      "active": true
+    },
+    {
+      "id": "user_04",
+      "active": true
+    },
+    {
+      "id": "user_05",
+      "active": true
+    },
+    {
+      "id": "user_06",
+      "active": true
+    },
+    {
+      "id": "user_07",
+      "active": true
+    },
+    {
+      "id": "user_08",
+      "active": true
+    },
+    {
+      "id": "user_09",
+      "active": true
+    },
+    {
+      "id": "user_10",
+      "active": true
+    },
+    {
+      "id": "user_11",
+      "active": true
+    },
+    {
+      "id": "user_12",
+      "active": true
+    },
+    {
+      "id": "user_13",
+      "active": true
+    },
+    {
+      "id": "user_14",
+      "active": true
+    },
+    {
+      "id": "user_15",
+      "active": true
+    },
+    {
+      "id": "user_16",
+      "active": true
+    },
+    {
+      "id": "user_17",
+      "active": false
+    },
+    {
+      "id": "user_18",
+      "active": false
+    },
+    {
+      "id": "user_19",
+      "active": true
+    },
+    {
+      "id": "user_20",
+      "active": true
+    },
+    {
+      "id": "user_21",
+      "active": true
+    }
+  ],
+  "teams": [
+    {
+      "id": "team_00",
+      "members": [
+        "alice",
+        "carol"
+      ]
+    },
+    {
+      "id": "team_01",
+      "members": [
+        "user_02",
+        "user_03"
+      ]
+    },
+    {
+      "id": "team_02",
+      "members": [
+        "user_04",
+        "user_05"
+      ]
+    },
+    {
+      "id": "team_03",
+      "members": [
+        "alice",
+        "carol"
+      ]
+    },
+    {
+      "id": "team_04",
+      "members": [
+        "user_08",
+        "user_09"
+      ]
+    },
+    {
+      "id": "team_05",
+      "members": [
+        "user_10",
+        "user_11"
+      ]
+    },
+    {
+      "id": "team_06",
+      "members": [
+        "alice",
+        "carol"
+      ]
+    },
+    {
+      "id": "team_07",
+      "members": [
+        "user_14",
+        "user_15"
+      ]
+    },
+    {
+      "id": "team_08",
+      "members": [
+        "user_16",
+        "user_17"
+      ]
+    },
+    {
+      "id": "team_09",
+      "members": [
+        "alice",
+        "carol"
+      ]
+    }
+  ],
+  "access": {
+    "admins": [
+      "alice"
+    ],
+    "writers": [
+      "bob",
+      "carol",
+      "dave",
+      "erin",
+      "ci-bot"
+    ],
+    "writer_teams": [
+      "team_00",
+      "team_01",
+      "team_02"
+    ]
+  },
+  "commits": [
+    {
+      "id": "c00",
+      "parent": null,
+      "author": "alice",
+      "message": "SEC-100: benchmark commit 00"
+    },
+    {
+      "id": "c01",
+      "parent": "c00",
+      "author": "bob",
+      "message": "SEC-101: benchmark commit 01"
+    },
+    {
+      "id": "c02",
+      "parent": "c01",
+      "author": "carol",
+      "message": "SEC-102: benchmark commit 02"
+    },
+    {
+      "id": "c03",
+      "parent": "c02",
+      "author": "dave",
+      "message": "SEC-103: benchmark commit 03"
+    },
+    {
+      "id": "c04",
+      "parent": "c03",
+      "author": "erin",
+      "message": "SEC-104: benchmark commit 04"
+    },
+    {
+      "id": "c05",
+      "parent": "c04",
+      "author": "user_00",
+      "message": "SEC-105: benchmark commit 05"
+    },
+    {
+      "id": "c06",
+      "parent": "c05",
+      "author": "user_01",
+      "message": "SEC-106: benchmark commit 06"
+    },
+    {
+      "id": "c07",
+      "parent": "c06",
+      "author": "alice",
+      "message": "SEC-107: benchmark commit 07"
+    },
+    {
+      "id": "c08",
+      "parent": "c07",
+      "author": "bob",
+      "message": "SEC-108: benchmark commit 08"
+    },
+    {
+      "id": "c09",
+      "parent": "c08",
+      "author": "carol",
+      "message": "SEC-109: benchmark commit 09"
+    },
+    {
+      "id": "c10",
+      "parent": "c09",
+      "author": "dave",
+      "message": "SEC-110: benchmark commit 10"
+    },
+    {
+      "id": "c11",
+      "parent": "c10",
+      "author": "erin",
+      "message": "SEC-111: benchmark commit 11"
+    },
+    {
+      "id": "c12",
+      "parent": "c11",
+      "author": "user_00",
+      "message": "SEC-112: benchmark commit 12"
+    },
+    {
+      "id": "c13",
+      "parent": "c12",
+      "author": "user_01",
+      "message": "SEC-113: benchmark commit 13"
+    },
+    {
+      "id": "c14",
+      "parent": "c13",
+      "author": "alice",
+      "message": "SEC-114: benchmark commit 14"
+    },
+    {
+      "id": "c15",
+      "parent": "c14",
+      "author": "bob",
+      "message": "SEC-115: benchmark commit 15"
+    },
+    {
+      "id": "c16",
+      "parent": "c15",
+      "author": "carol",
+      "message": "SEC-116: benchmark commit 16"
+    },
+    {
+      "id": "c17",
+      "parent": "c16",
+      "author": "dave",
+      "message": "SEC-117: benchmark commit 17"
+    },
+    {
+      "id": "c18",
+      "parent": "c17",
+      "author": "erin",
+      "message": "SEC-118: benchmark commit 18"
+    },
+    {
+      "id": "c19",
+      "parent": "c18",
+      "author": "user_00",
+      "message": "SEC-119: benchmark commit 19"
+    },
+    {
+      "id": "c20",
+      "parent": "c19",
+      "author": "user_01",
+      "message": "SEC-120: benchmark commit 20"
+    },
+    {
+      "id": "c21",
+      "parent": "c20",
+      "author": "alice",
+      "message": "SEC-121: benchmark commit 21"
+    },
+    {
+      "id": "c22",
+      "parent": "c21",
+      "author": "bob",
+      "message": "SEC-122: benchmark commit 22"
+    },
+    {
+      "id": "c23",
+      "parent": "c22",
+      "author": "carol",
+      "message": "SEC-123: benchmark commit 23"
+    },
+    {
+      "id": "c24",
+      "parent": "c23",
+      "author": "dave",
+      "message": "SEC-124: benchmark commit 24"
+    },
+    {
+      "id": "c25",
+      "parent": "c24",
+      "author": "erin",
+      "message": "SEC-125: benchmark commit 25"
+    },
+    {
+      "id": "c26",
+      "parent": "c25",
+      "author": "user_00",
+      "message": "SEC-126: benchmark commit 26"
+    },
+    {
+      "id": "c27",
+      "parent": "c26",
+      "author": "user_01",
+      "message": "SEC-127: benchmark commit 27"
+    },
+    {
+      "id": "c28",
+      "parent": "c27",
+      "author": "alice",
+      "message": "SEC-128: benchmark commit 28"
+    },
+    {
+      "id": "c29",
+      "parent": "c28",
+      "author": "bob",
+      "message": "SEC-129: benchmark commit 29"
+    },
+    {
+      "id": "c30",
+      "parent": "c29",
+      "author": "carol",
+      "message": "SEC-130: benchmark commit 30"
+    },
+    {
+      "id": "c31",
+      "parent": "c30",
+      "author": "dave",
+      "message": "SEC-131: benchmark commit 31"
+    },
+    {
+      "id": "c32",
+      "parent": "c31",
+      "author": "erin",
+      "message": "SEC-132: benchmark commit 32"
+    },
+    {
+      "id": "c33",
+      "parent": "c32",
+      "author": "user_00",
+      "message": "SEC-133: benchmark commit 33"
+    },
+    {
+      "id": "c34",
+      "parent": "c33",
+      "author": "user_01",
+      "message": "SEC-134: benchmark commit 34"
+    },
+    {
+      "id": "c35",
+      "parent": "c34",
+      "author": "alice",
+      "message": "SEC-135: benchmark commit 35"
+    },
+    {
+      "id": "c36",
+      "parent": "c35",
+      "author": "bob",
+      "message": "SEC-136: benchmark commit 36"
+    },
+    {
+      "id": "c37",
+      "parent": "c36",
+      "author": "carol",
+      "message": "SEC-137: benchmark commit 37"
+    },
+    {
+      "id": "c38",
+      "parent": "c37",
+      "author": "dave",
+      "message": "SEC-138: benchmark commit 38"
+    },
+    {
+      "id": "c39",
+      "parent": "c38",
+      "author": "erin",
+      "message": "SEC-139: benchmark commit 39"
+    },
+    {
+      "id": "c40",
+      "parent": "c39",
+      "author": "user_00",
+      "message": "SEC-140: benchmark commit 40"
+    },
+    {
+      "id": "c41",
+      "parent": "c40",
+      "author": "user_01",
+      "message": "SEC-141: benchmark commit 41"
+    },
+    {
+      "id": "c42",
+      "parent": "c41",
+      "author": "alice",
+      "message": "SEC-142: benchmark commit 42"
+    },
+    {
+      "id": "c43",
+      "parent": "c42",
+      "author": "bob",
+      "message": "SEC-143: benchmark commit 43"
+    }
+  ],
+  "branches": [
+    {
+      "name": "main",
+      "head": "c00"
+    },
+    {
+      "name": "feature_00",
+      "head": "c10"
+    },
+    {
+      "name": "feature_01",
+      "head": "c11"
+    },
+    {
+      "name": "feature_02",
+      "head": "c12"
+    },
+    {
+      "name": "feature_03",
+      "head": "c13"
+    },
+    {
+      "name": "feature_04",
+      "head": "c14"
+    },
+    {
+      "name": "feature_05",
+      "head": "c15"
+    },
+    {
+      "name": "feature_06",
+      "head": "c16"
+    },
+    {
+      "name": "feature_07",
+      "head": "c17"
+    },
+    {
+      "name": "feature_08",
+      "head": "c18"
+    },
+    {
+      "name": "feature_09",
+      "head": "c19"
+    },
+    {
+      "name": "feature_10",
+      "head": "c20"
+    },
+    {
+      "name": "feature_11",
+      "head": "c21"
+    },
+    {
+      "name": "feature_12",
+      "head": "c22"
+    },
+    {
+      "name": "feature_13",
+      "head": "c23"
+    },
+    {
+      "name": "feature_14",
+      "head": "c24"
+    },
+    {
+      "name": "feature_15",
+      "head": "c25"
+    }
+  ],
+  "pull_requests": [],
+  "reviews": [],
+  "checks": [
+    {
+      "id": "noise_00",
+      "commit": "c28",
+      "context": "audit",
+      "issuer": "erin",
+      "success": false
+    },
+    {
+      "id": "noise_01",
+      "commit": "c29",
+      "context": "lint",
+      "issuer": "user_00",
+      "success": true
+    },
+    {
+      "id": "noise_02",
+      "commit": "c30",
+      "context": "audit",
+      "issuer": "erin",
+      "success": true
+    },
+    {
+      "id": "noise_03",
+      "commit": "c31",
+      "context": "lint",
+      "issuer": "user_00",
+      "success": false
+    },
+    {
+      "id": "noise_04",
+      "commit": "c32",
+      "context": "audit",
+      "issuer": "erin",
+      "success": true
+    },
+    {
+      "id": "noise_05",
+      "commit": "c33",
+      "context": "lint",
+      "issuer": "user_00",
+      "success": true
+    },
+    {
+      "id": "noise_06",
+      "commit": "c34",
+      "context": "audit",
+      "issuer": "erin",
+      "success": false
+    },
+    {
+      "id": "noise_07",
+      "commit": "c35",
+      "context": "lint",
+      "issuer": "user_00",
+      "success": true
+    },
+    {
+      "id": "noise_08",
+      "commit": "c36",
+      "context": "audit",
+      "issuer": "erin",
+      "success": true
+    },
+    {
+      "id": "noise_09",
+      "commit": "c37",
+      "context": "lint",
+      "issuer": "user_00",
+      "success": false
+    }
+  ],
+  "status_contexts": [
+    "ci",
+    "security",
+    "lint",
+    "audit"
+  ],
+  "rulesets": [
+    {
+      "branch": "main",
+      "allow_direct_push": false,
+      "allow_force_push": false,
+      "min_approvals": 2,
+      "require_fresh_approval": true,
+      "required_checks": [
+        "ci",
+        "security"
+      ],
+      "trusted_ci_issuer": null,
+      "commit_message_regex": "^SEC-[0-9]+: .+$"
+    }
+  ],
+  "bounds": {
+    "pull_requests": 13,
+    "reviews": 23,
+    "checks": 26
+  }
+}

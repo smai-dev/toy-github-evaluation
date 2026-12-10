@@ -1,0 +1,130 @@
+{
+  "schema_version": "toy-github-1",
+  "repository": "stress_micro_fresh_reviews",
+  "default_branch": "main",
+  "users": [
+    {
+      "id": "alice",
+      "active": true
+    },
+    {
+      "id": "bob",
+      "active": true
+    },
+    {
+      "id": "carol",
+      "active": true
+    },
+    {
+      "id": "dave",
+      "active": true
+    },
+    {
+      "id": "ci-bot",
+      "active": true
+    }
+  ],
+  "teams": [],
+  "access": {
+    "admins": [
+      "alice"
+    ],
+    "writers": [
+      "bob",
+      "carol",
+      "dave",
+      "ci-bot"
+    ],
+    "writer_teams": []
+  },
+  "commits": [
+    {
+      "id": "c00",
+      "parent": null,
+      "author": "alice",
+      "message": "SEC-100: initial commit"
+    },
+    {
+      "id": "c01",
+      "parent": "c00",
+      "author": "bob",
+      "message": "SEC-101: feature commit"
+    }
+  ],
+  "branches": [
+    {
+      "name": "main",
+      "head": "c00"
+    },
+    {
+      "name": "feature",
+      "head": "c01"
+    }
+  ],
+  "pull_requests": [
+    {
+      "id": "pr_00",
+      "author": "bob",
+      "source": "feature",
+      "target": "main",
+      "status": "merged",
+      "merged_commit": "c01"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "r_00",
+      "pull_request": "pr_00",
+      "reviewer": "carol",
+      "commit": "c01",
+      "approved": true
+    },
+    {
+      "id": "r_01",
+      "pull_request": "pr_00",
+      "reviewer": "dave",
+      "commit": "c01",
+      "approved": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "chk_00",
+      "commit": "c01",
+      "context": "ci",
+      "issuer": "ci-bot",
+      "success": true
+    },
+    {
+      "id": "chk_01",
+      "commit": "c01",
+      "context": "security",
+      "issuer": "ci-bot",
+      "success": true
+    }
+  ],
+  "status_contexts": [
+    "ci",
+    "security"
+  ],
+  "rulesets": [
+    {
+      "branch": "main",
+      "allow_direct_push": false,
+      "allow_force_push": false,
+      "min_approvals": 2,
+      "require_fresh_approval": true,
+      "required_checks": [
+        "ci",
+        "security"
+      ],
+      "trusted_ci_issuer": "ci-bot",
+      "commit_message_regex": "^SEC-[0-9]+: .+$"
+    }
+  ],
+  "bounds": {
+    "pull_requests": 2,
+    "reviews": 3,
+    "checks": 3
+  }
+}
